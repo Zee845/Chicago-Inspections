@@ -18,7 +18,14 @@ def rows(f, e):
     with (r / e / (f + ".csv")).open(
         encoding="utf-8-sig", newline=""
     ) as stream:
-        return list(csv.DictReader(stream))
+        out = list(csv.DictReader(stream))
+    # Plain labels for the two input sets of the classifiers.
+    labels = {"Chapter 5 features": "Original inputs", "Improved features": "With visit history"}
+    for row in out:
+        for k, v in row.items():
+            if v in labels:
+                row[k] = labels[v]
+    return out
 
 
 def collect_results():
@@ -106,6 +113,21 @@ def collect_results():
             ),
         )
     ]
+    # Chapter 10 extensions, shown near the top of the menu.
+    profiles = [["Period", "Risk level", "Facility-years", "Visits", "Failures", "Failure rate", "Main features"]]
+    scores = [["Period", "Classifier", "Inputs", "Setting", "Test AP", "Test ROC AUC", "Accuracy",
+               "Always-pass accuracy", "Precision", "Recall", "Precision in top 10%"]]
+    for e, label in [("before", "Earlier"), ("after", "Later")]:
+        for row in rows("facility_risk_profiles", e):
+            profiles.append([label, row["risk_level"], row["facility_years"], row["visits"], row["failures"],
+                             f"{float(row['failure_rate']):.1%}", row["profile"]])
+        for row in rows("improved_model_comparison", e):
+            scores.append([label, row["model"], row["version"], row["setting"], f"{float(row['test_ap']):.3f}",
+                           f"{float(row['test_auc']):.3f}", f"{float(row['test_accuracy']):.1%}",
+                           f"{float(row['always_pass_accuracy']):.1%}", f"{float(row['test_precision']):.1%}",
+                           f"{float(row['test_recall']):.1%}", f"{float(row['precision_top_10pct']):.1%}"])
+    data["Group 19 • Facility risk profiles (K-means)"] = profiles
+    data["Group 19 • Improved classifiers"] = scores
     files = 0
     for e, prefix in [
         ("", "Comparison"),
@@ -247,7 +269,7 @@ td:first-child{width:3em;color:#4e6879}#count{font-variant-numeric:tabular-nums;
 #page{min-width:4.9em}#nav{position:sticky;top:0;background:#f4f8fa;z-index:2;padding:4px 0}
 </style>
 <b>GROUP 19 &nbsp; / &nbsp; CHICAGO FOOD INSPECTIONS</b><h1>Chicago Annual Inspection Journal</h1>
-273,133 scored visits · 61,245 failures · 4 January 2010 to 10 November 2026
+273,133 scored visits · 61,245 failures · 4 January 2010 to 10 November 2026<br>Extensions: K-means facility risk profiles and classifiers with added pre-visit history (report Sections 4.11 and 4.12)
 <nav><select aria-label="Result" id="pick"></select><input id="find" type="search" placeholder="Filter rows, e.g. school" aria-label="Filter rows"><button id="reset">Annual register</button></nav>
 <div id="note"></div><nav id="nav" aria-label="Result pages">
 <button type="button" id="prev">Previous</button>

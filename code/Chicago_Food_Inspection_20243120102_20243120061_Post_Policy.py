@@ -13,12 +13,12 @@
 # 
 # The notebook finds the original CSV, cleaned CSVs and community boundaries in the extracted package. Leave the paths at their defaults for a normal run. Use the same results directory for both periods.
 
-# In[1]:
+# In[ ]:
 
 
 ERA = "after"
 CSV_PATH = None  # Use the packaged period CSV.
-OUTPUT_DIR = r"D:\chicago food inspection\submission\final\results"  # Save this run in the results folder.
+OUTPUT_DIR = None  # None saves into the results folder next to the notebooks folder.
 RUN_NATIVE_DSTREAM = None  # None runs DStreams. Stateful checkpointing also needs Hadoop support on Windows.
 RUN_EXTRA_CLASSIFIERS = (
     True  # Also fit a linear SVM and a small neural network
@@ -37,11 +37,12 @@ REBUILD_CLEANED_DATA = (
     True  # Set False to use the verified packaged CSVs.
 )
 
+
 # ## Clean the full dataset and split it at 1 July 2018
 # 
 # Two rows count as duplicates when all original fields except Inspection ID match. The cleaner keeps the first and retains every record with placeholder licence 0. It parses the inspection date and writes one file for each period. A visit on 1 July 2018 belongs to the later period. Set `REBUILD_CLEANED_DATA = False` to read the packaged files and their audit.
 
-# In[2]:
+# In[ ]:
 
 
 def clean_and_split_inspections(original_file, cleaned_directory):
@@ -174,11 +175,12 @@ print(f'Cleaned rows: {cleaning_audit["cleaned_rows"]:,}')
 print(f'Before 1 July 2018: {cleaning_audit["before"]:,} rows')
 print(f'From 1 July 2018: {cleaning_audit["after"]:,} rows')
 
+
 # ### Start Spark and record the environment
 # 
 # Both notebooks run locally. The output identifies the input file, its byte count, the software versions and the random seed.
 
-# In[3]:
+# In[ ]:
 
 
 import json
@@ -274,6 +276,7 @@ COLORS = {
 print('Results root:', output)
 print('This notebook writes:', era_output)
 
+
 # ## Chapter 1: The inspection question
 # 
 # How did scored inspection outcomes vary across facility types and years on either side of 1 July 2018? One row represents one recorded Chicago inspection.
@@ -300,7 +303,7 @@ print('This notebook writes:', era_output)
 # 
 # Read the CSV with multiline fields, apply the policy-date split, and flag the three scored outcomes. Check the unique inspection IDs, date coverage and missing fields before calculating rates.
 
-# In[4]:
+# In[ ]:
 
 
 raw = (
@@ -411,11 +414,12 @@ quality = era_rows.agg(
 )
 display(quality.toPandas())
 
+
 # ### Group facility-year results and verify totals
 # 
 # Count scored visits and failures for each facility type and year. Inspect the Spark plan for the shuffle and compare the sum of grouped counts with the overall totals. The resulting CSV keeps the denominator for every rate.
 
-# In[5]:
+# In[ ]:
 
 
 # The facility-year groups must add back to all scored visits.
@@ -448,11 +452,12 @@ yearly["rate"] = yearly.failures / yearly.inspections
 yearly["margin_95"] = 1.96 * np.sqrt(yearly.rate * (1 - yearly.rate) / yearly.inspections)
 display(yearly.round(4))
 
+
 # ### How precisely is the period failure share measured?
 # 
 # Each scored inspection contributes once. The standard error below treats visits as independent. Repeat inspections at one establishment can make this interval too narrow. The archive covers recorded visits, so the interval also depends on how inspections were scheduled.
 
-# In[6]:
+# In[ ]:
 
 
 p = number_of_failed_inspections / number_of_scored_inspections
@@ -462,11 +467,12 @@ period_precision.to_csv(era_output/'period_precision.csv', index=False)
 print(f'{original_archive.name}: {original_archive.stat().st_size / 2**20:.1f} MiB, {cleaning_audit["raw_rows"]:,} archived inspection records.')
 display(period_precision.round(5))
 
+
 # ### Check cleaning and duplicate sensitivity against the raw input
 # 
 # If the original raw export is present, compare all original fields except Inspection ID and retain placeholder licence rows. Compare the scored counts and failure rates before and after deduplication, then reconcile them with this notebook’s supplied cleaned CSV. Set RAW_CSV_PATH to False to skip the audit.
 
-# In[7]:
+# In[ ]:
 
 
 if RAW_CSV_PATH is False:
@@ -595,11 +601,12 @@ else:
             'The deduplicated raw counts match the supplied cleaned input in every year.'
         )
 
+
 # ### Repeat the count with Hadoop Streaming
 # 
 # This optional exercise needs a Hadoop client, a Streaming JAR, an HDFS path and Python on workers. It sends only facility type, year and the failure indicator to a new HDFS folder and checks each Hadoop count against Spark.
 
-# In[8]:
+# In[ ]:
 
 
 if HADOOP_STREAMING_JAR:
@@ -648,6 +655,7 @@ for key, rows in itertools.groupby(pairs, key=lambda row: row[0]):
 else:
     print('Optional HDFS exercise. Configure HADOOP_STREAMING_JAR and HDFS_BASE on a Hadoop cluster to run the job.')
 
+
 # ## Chapter 4: The MLlib pipeline
 # 
 # Train the encoders, scalers and models on earlier inspections. Use a later validation period to choose settings, then evaluate on the held-out period. The feature vector includes calendar fields, inspection type, risk, facility type and history from strictly earlier dates. Today's violation text and outcome are excluded.
@@ -658,7 +666,7 @@ else:
 # 
 # Build licence history from earlier dates and split visits chronologically. Fit the categorical encoding and scaling on the training set, then reuse those fitted stages for validation and test.
 
-# In[9]:
+# In[ ]:
 
 
 # Visits on the same date cannot supply history for one another.
@@ -742,11 +750,12 @@ split_sizes = [block.count()
 assert all(split_sizes) and sum(split_sizes) == number_of_scored_inspections
 print('Train / validation / test:', split_sizes)
 
+
 # ### Store the features in Parquet and LIBSVM
 # 
 # Parquet keeps the column types and compresses the data. LIBSVM is a sparse text format that many model tools read. Both examples use a small sample of the training features so the run stays short. The file sizes show how much each format keeps.
 
-# In[10]:
+# In[ ]:
 
 
 parquet_path = (era_output / 'era_rows.parquet').resolve()
@@ -772,7 +781,8 @@ if parquet_rows is not None:
     assert parquet_rows == csv_rows
 print('Parquet rows:', parquet_rows, '| CSV-scored rows:', csv_rows, '| bytes:', parquet_bytes)
 
-# In[11]:
+
+# In[ ]:
 
 
 from sklearn.datasets import dump_svmlight_file
@@ -784,6 +794,7 @@ dump_svmlight_file(x_sample, libsvm_sample.label.to_numpy(), libsvm_path.as_posi
 libsvm_check = spark.read.format('libsvm').load(libsvm_path.as_posix())
 print('LIBSVM rows:', libsvm_check.count(), '| features per row:', x_sample.shape[1], '| bytes:', libsvm_path.stat().st_size)
 
+
 # ## Chapter 5: Classification and regression
 # 
 # Compare Decision Tree, Random Forest, Gradient-Boosted Trees, logistic regression, linear SVM and a small neural network. A tree splits visits by feature values. A forest averages independently trained trees. Boosting adds trees in sequence to reduce the model loss. Choose model settings with validation average precision and choose a classification threshold on validation data. Later cells demonstrate three additional classifiers and forecast monthly inspection volume.
@@ -792,7 +803,7 @@ print('LIBSVM rows:', libsvm_check.count(), '| features per row:', x_sample.shap
 # 
 # Fit the logistic regression penalty grid and the other classifiers on the training data. Use validation average precision to select settings, then choose each decision threshold by validation F1. The SVM uses a margin score.
 
-# In[12]:
+# In[ ]:
 
 
 def prediction_arrays(model, data, margin=False):
@@ -870,11 +881,12 @@ tuning = pd.DataFrame(selection)
 tuning.to_csv(era_output / 'model_validation.csv', index=False)
 display(tuning.round(4))
 
+
 # ### Evaluate on the held-out inspections
 # 
 # Apply the frozen settings and thresholds to the test data. Read the ROC and precision–recall curves alongside the test failure share and the counts of true and false alerts.
 
-# In[13]:
+# In[ ]:
 
 
 winner = max(fitted, key=lambda name: fitted[name]["validation_ap"])
@@ -946,11 +958,12 @@ fig.savefig(
 )
 plt.show()
 
+
 # ### Save the fitted models and verify portable GBT scoring
 # 
 # Export fitted Spark pipelines when the local Hadoop filesystem supports model writes. The portable JSON stores the fitted Spark GBT trees and encoder for cross-policy scoring on either platform. It is checked against live Spark predictions. Saved held-out feature counts omit inspection and licence identifiers.
 
-# In[14]:
+# In[ ]:
 
 
 from scipy.special import expit
@@ -1063,11 +1076,12 @@ else:
     print('Native Spark pipeline exports are disabled here. The exact portable Spark GBT is saved as JSON.')
 print(f'Portable scorer matched {len(spark_scores)} Spark predictions. Exported held-out feature counts without identifiers.')
 
+
 # ### Check calibration, uncertainty and feature importance
 # 
 # Measure calibration of the validation-selected probability model on held-out visits. Bootstrap the winner’s ROC AUC and average precision at visit level. Repeated visits can make those intervals too narrow. For GBT, compare grouped split importance with the change in average precision when one original feature is shuffled.
 
-# In[15]:
+# In[ ]:
 
 
 from sklearn.calibration import calibration_curve
@@ -1143,11 +1157,12 @@ fig.suptitle(DISPLAY_ERA)
 fig.savefig(era_output/'model_calibration_and_importance.png',dpi=160,bbox_inches='tight')
 plt.show()
 
+
 # ### Bootstrap intervals for every classifier
 # 
 # The earlier interval covered only the winning model. This cell repeats the same resampling for all six classifiers on the test period, so the models can be compared with each other. Each interval comes from 300 resamples of the test visits.
 
-# In[16]:
+# In[ ]:
 
 
 all_intervals = []
@@ -1167,11 +1182,12 @@ all_intervals = pd.DataFrame(all_intervals)
 all_intervals.to_csv(era_output / 'test_bootstrap_intervals_all.csv', index=False)
 display(all_intervals.round(4))
 
+
 # ### Break down failures, conditional passes and repeat outcomes
 # 
 # Use scored visit counts behind every rate. The previous-day comparison uses the nearest earlier scored day in the same era. Grouping by day avoids arbitrary ordering of simultaneous visits. Violation items are counted once per inspection and individual codes can have different meanings across the policy eras.
 
-# In[17]:
+# In[ ]:
 
 
 def grouped_outcomes(frame, key):
@@ -1236,11 +1252,12 @@ fig.suptitle(DISPLAY_ERA)
 fig.savefig(era_output/'risk_type_and_repeat_failures.png',dpi=160,bbox_inches='tight')
 plt.show()
 
+
 # ### Try kernel SVM and two introductory classifiers
 # 
 # A distance-weighted vote among 25 nearby training visits gives the KNN failure score. The RBF SVM and Gaussian Naive Bayes use the same sampled visits and chronological splits. Their head-to-head comparison uses this sample’s failure share as a reference. The main Spark leaderboard uses the full test set.
 
-# In[18]:
+# In[ ]:
 
 
 from sklearn.naive_bayes import GaussianNB
@@ -1278,11 +1295,12 @@ optional_classification = pd.DataFrame(sample_results)
 optional_classification.to_csv(era_output/'classifier_examples.csv',index=False)
 display(optional_classification.round(4))
 
+
 # ### What gradient descent learns from inspection history
 # 
 # This small logistic model uses month, earlier visit count and earlier failure share from the training period. Each update subtracts the mean gradient of the logistic loss. Scaling and the learning rate use only the training sample. The curve shows optimization on those visits.
 
-# In[19]:
+# In[ ]:
 
 
 from scipy.special import expit
@@ -1309,11 +1327,12 @@ ax.set(xlabel='Gradient updates',ylabel='Mean logistic loss',title=f'{DISPLAY_ER
 fig.savefig(era_output/'gradient_descent.png',dpi=150)
 plt.show()
 
+
 # ### How much do classifier scores change across time?
 # 
 # All three periods use the model chosen on validation average precision. Read the gaps alongside the failure share in each split because average precision also changes with the frequency of failures.
 
-# In[20]:
+# In[ ]:
 
 
 split_metrics=[]
@@ -1326,11 +1345,12 @@ split_metrics['train_minus_test_ap']=split_metrics.train_ap-split_metrics.test_a
 split_metrics.to_csv(era_output/'classifier_split_metrics.csv',index=False)
 display(split_metrics.round(3))
 
+
 # ### L1 and L2 penalties for logistic regression
 # 
 # L1 can set coefficients to zero. L2 shrinks them smoothly. Both use the same training data and four penalty strengths. At zero they share the unpenalized fit. Only the validation winner within each family is scored on the test period. L1 adds a penalty proportional to the sum of absolute coefficients. L2 uses their squared lengths.
 
-# In[21]:
+# In[ ]:
 
 
 penalty_rows=tuning.loc[tuning.model.eq('Logistic Regression'),['setting','validation_ap','validation_auc']].to_dict('records')
@@ -1361,11 +1381,12 @@ for family, group in penalties.groupby('family'):
 penalties.to_csv(era_output/'logistic_penalties.csv',index=False)
 display(penalties.round(3))
 
+
 # ### Why the strongest L1 penalties predict one value
 # 
 # At large penalties L1 pushes every coefficient to exactly zero. Then every visit gets the same score, so the ROC AUC is 0.5. The grid below starts smaller and counts the non-zero coefficients at each strength. A constant score row is flagged in the table. This shows where L1 starts to select features and where it stops.
 
-# In[22]:
+# In[ ]:
 
 
 sparsity_rows = []
@@ -1385,11 +1406,12 @@ l1_sparsity = pd.DataFrame(sparsity_rows)
 l1_sparsity.to_csv(era_output / 'logistic_l1_sparsity.csv', index=False)
 display(l1_sparsity.round(4))
 
+
 # ### Logistic regression coefficients
 # 
 # The table uses the L2 model chosen on validation average precision. The inputs are standardised, so each coefficient is the change in log-odds of failure for a one standard deviation change. The odds ratio is the exponent of the coefficient. The names come from the feature metadata that Spark stores with the assembled vector, so each name sits next to its own coefficient.
 
-# In[23]:
+# In[ ]:
 
 
 # Read each slot name from the assembled feature metadata, so the names match the coefficients.
@@ -1404,11 +1426,12 @@ logit_coefficients = logit_coefficients.sort_values('coefficient', key=np.abs, a
 logit_coefficients.to_csv(era_output / 'logistic_coefficients.csv', index=False)
 display(logit_coefficients.head(15).round(4))
 
+
 # ### K-nearest neighbours on the shared test sample
 # 
 # The three classifiers saw the same sampled inspections. The dashed line is the failure share on the test sample, the reference for average precision. A higher value means failed visits ranked nearer the top.
 
-# In[24]:
+# In[ ]:
 
 
 # K-nearest neighbours on the shared test sample.
@@ -1424,11 +1447,12 @@ ax.legend()
 fig.savefig(era_output / 'knn_sample_comparison.png', dpi=160)
 plt.show()
 
+
 # ### Which inspections did the tree models miss?
 # 
 # Rows show the observed outcome and columns show the prediction at the validation-selected threshold. The lower-left cell counts failed visits the model missed. The upper-right cell counts false alarms.
 
-# In[25]:
+# In[ ]:
 
 
 fig, axes = plt.subplots(1, 3, figsize=(10, 3.5), layout='constrained')
@@ -1466,6 +1490,7 @@ fig.suptitle(DISPLAY_ERA)
 fig.savefig(era_output / 'tree_confusion_matrices.png', dpi=160)
 plt.show()
 
+
 # ## Chapter 6: Clustering facility types
 # 
 # Do facility types with similar failure rates also have similar conditional-pass rates and inspection volumes? Each point is one facility type with at least 100 scored visits. Volume enters on a log scale so a handful of large categories do not dominate distances. We compare K-means with two graph-based methods and check how assignments change with the scaling.
@@ -1476,7 +1501,7 @@ plt.show()
 
 # Spark sets the starting centres with `initMode`. The default is k-means||, which is the parallel form of k-means++. It picks new starting centres with probability in proportion to their distance from the centres already chosen. Each pass reads the data once, so it works on large data. The result is a better start than random centres, and the elbow curve above uses the same setting.
 
-# In[26]:
+# In[ ]:
 
 
 from pyspark.ml.clustering import KMeans
@@ -1637,11 +1662,12 @@ fig.savefig(
 )
 plt.show()
 
+
 # ### Bubble chart of facility inspection outcomes
 # 
 # Each bubble represents a facility type with at least 100 scored inspections. Its area is proportional to the number of scored inspections in this period. Color identifies the K-means cluster. Run this cell on its own to use the packaged results, or after clustering to plot the current run.
 
-# In[27]:
+# In[ ]:
 
 
 from pathlib import Path
@@ -1691,7 +1717,7 @@ plt.show()
 # 
 # Build a nearest-neighbour graph using the same scaled facility profiles. The adjusted Rand index compares assignments without relying on numerical cluster labels.
 
-# In[28]:
+# In[ ]:
 
 
 # The adjusted Rand index compares assignments without relying on numerical cluster
@@ -1707,11 +1733,12 @@ print(f'Adjusted Rand agreement vs. K-means: {adjusted_rand_score(assignment,spe
 display(pd.crosstab(comparison_clusters.cluster,comparison_clusters.spectral_cluster,
                     rownames=['K-means'],colnames=['Spectral']))
 
+
 # ### Do the clustering methods group the same facility types?
 # 
 # Each dot is a facility type. All three panels use the same two PCA coordinates. Matching colors identify the closest correspondence to K-means. Spectral clustering and power iteration use the same neighbour links, with self-links omitted from the Spark edge list. The adjusted Rand index compares assignments across all pairs of types.
 
-# In[29]:
+# In[ ]:
 
 
 from itertools import combinations
@@ -1804,11 +1831,12 @@ for i, j in combinations(range(len(assignment)), 2):
         )
         break
 
+
 # ### How sensitive are the groups to scaling?
 # 
 # The seed, facility types and number of groups stay fixed. Min–max scaling gives each feature a range of one. Z-scores give each feature a standard deviation of one. Group labels are matched before counting changes. Silhouette is measured within each scaling.
 
-# In[30]:
+# In[ ]:
 
 
 from pyspark.ml.feature import MinMaxScaler
@@ -1825,6 +1853,7 @@ scale_summary=pd.DataFrame([dict(types=len(assignment),changed=int(scale_table.c
 scale_summary.to_csv(era_output/'scaling_comparison.csv',index=False)
 display(scale_summary.round(3))
 
+
 # ## Chapter 7: Violation checklist recommendations
 # 
 # Use earlier citation history to recommend up to five items for a later checklist. Compare implicit alternating least squares, item cosine similarity, user cosine similarity, text similarity and item popularity. Use a separate cold-start cohort for facilities without usable history. Report top-five precision and hit rate.
@@ -1835,7 +1864,7 @@ display(scale_summary.round(3))
 # 
 # Build licence–item interactions from earlier failed inspections. Compare item-based cosine, ALS and popularity on later, previously unseen citations, and read the cold-start baseline separately.
 
-# In[31]:
+# In[ ]:
 
 
 # Build licence–item interactions from earlier failed inspections.
@@ -2040,11 +2069,12 @@ recommender_results.to_csv(
 )
 display(recommender_results.round(4))
 
+
 # ### Evaluate user-based and content-based recommendations
 # 
 # Use cosine similarity between licence histories and TF-IDF similarity between violation descriptions. Evaluate both on the original held-out licences. FP-growth also searches training inspections for frequent citation combinations and reports association rules separately.
 
-# In[32]:
+# In[ ]:
 
 
 from scipy.sparse import csr_matrix
@@ -2116,6 +2146,7 @@ rules = patterns.associationRules.orderBy(F.desc('lift'), F.desc('support')).lim
 rules.to_csv(era_output / 'violation_association_rules.csv', index=False)
 display(rules.head(8).round(3))
 
+
 # ## Chapter 8: Historical Spark Streaming replay
 # 
 # A live stream is continuously arriving and potentially unbounded. This is a bounded replay of archived inspection counts. A Spark DStream represents each interval as an RDD. The queue source feeds chronological batches into stateless filter, map and reduce operations. foreachRDD sends the aggregated counts back to the notebook, and assertions reconcile every native batch to the archived counts.
@@ -2132,7 +2163,7 @@ display(rules.head(8).round(3))
 # 
 # Aggregate visits by month and replay them through the native Spark DStream. Compare each batch with the archived counts. The cumulative and rolling lines use the count totals as their denominators.
 
-# In[33]:
+# In[ ]:
 
 
 monthly = (
@@ -2312,11 +2343,12 @@ fig.savefig(
 )
 plt.show()
 
+
 # ### Restart a stream using the same checkpoint
 # 
 # The optional file-source test restarts Structured Streaming after adding a second file. The batch-ID sink verifies that each archived batch appears exactly once. Enable it on a system with working Spark checkpoint storage.
 
-# In[34]:
+# In[ ]:
 
 
 if RUN_CHECKPOINT_EXERCISE:
@@ -2359,11 +2391,12 @@ if RUN_CHECKPOINT_EXERCISE:
 else:
     print('Set RUN_CHECKPOINT_EXERCISE=True on a Spark host with a working checkpoint filesystem to run the restart example.')
 
+
 # ### Forecast monthly inspection volume with linear regression and SVR
 # 
 # Use scored monthly volume as a numeric target. Compare linear and support vector regression with last year’s count. Lagged counts use earlier observed months only, so this is a one-month-ahead evaluation.
 
-# In[35]:
+# In[ ]:
 
 
 # The archive boundaries can cut a calendar month short.
@@ -2397,6 +2430,7 @@ volume_metrics = pd.DataFrame([{'method':name,'test_months':len(test_months),
 volume_metrics.to_csv(era_output/'monthly_volume_regression.csv',index=False)
 display(volume_metrics.round(1))
 
+
 # ## Chapter 9: Visualizing inspection outcomes
 # 
 # A failure rate can rise even when the number of failures falls. Read the rates alongside scored visit counts. The maps use Chicago’s supplied community-area boundaries and the same color bands in both periods.
@@ -2405,7 +2439,7 @@ display(volume_metrics.round(1))
 # 
 # The annual line shows failure share. Stacked bars give the number of scored visits behind each year’s rate. The two histograms show how bin width changes the apparent shape of the same distribution. The heatmap leaves sparse groups blank.
 
-# In[36]:
+# In[ ]:
 
 
 # Read trends, distributions and differences in one view.
@@ -2482,11 +2516,12 @@ fig.savefig(
 )
 plt.show()
 
+
 # ### Which facility types account for the most visits?
 # 
 # Bars count inspections. The labels give failure shares within each facility type. The citation histogram counts distinct parsed codes per inspection among visits with at least one parsed code. Visits without usable citation text fall outside that denominator.
 
-# In[37]:
+# In[ ]:
 
 
 volume_table = counts_by_facility_and_year.groupby('facility')[
@@ -2511,11 +2546,12 @@ ax.set(xlabel='Distinct citation codes per inspection', ylabel='Visits',
 fig.savefig(era_output/'citation_count_distribution.png', dpi=150)
 plt.show()
 
+
 # ### Trace outcome flows and related citation codes
 # 
 # Follow the ribbons from facility types to the three outcomes and use the pie for overall proportions. The heatmap and network show which violation codes occur in similar licence histories within this era.
 
-# In[38]:
+# In[ ]:
 
 
 # Flow ribbons, proportions and a co-citation network all reuse observed aggregates.
@@ -2649,11 +2685,12 @@ display(
     )
 )
 
+
 # ### Compare inspection volume and failure rate
 # 
 # Read rectangle area as the share of scored visits across the displayed types and color as the type’s failure rate. If Plotly is installed, this cell also exports an interactive Sankey.
 
-# In[39]:
+# In[ ]:
 
 
 # A nested rectangular view retains exact area and supplies labels for the largest categories.
@@ -2715,6 +2752,7 @@ else:
     chart.write_html(str(era_output / 'inspection_flows.html'), include_plotlyjs=True)
     print('Interactive Sankey saved to', era_output / 'inspection_flows.html')
 
+
 # ### Streamgraph, word frequency and interactive flows
 # 
 # The streamgraph emphasizes the changing mix and volume of scored outcomes. Its wavy baseline is a visual aid. Use the earlier stacked bars to read exact totals. The word cloud summarizes citation **headings** in failed visits, with common words excluded and comments omitted. It highlights vocabulary, while the citation-code tables support exact comparisons. In the interactive diagram, hover over a flow to see the number of inspections it represents. The tooltip works without a third-party plotting package.
@@ -2723,7 +2761,7 @@ else:
 # 
 # Recalculate the scored counts independently from the CSV. Then explore the streamgraph, the most frequent words in violation headings, and the interactive flow counts.
 
-# In[40]:
+# In[ ]:
 
 
 from collections import Counter
@@ -2863,11 +2901,12 @@ display(
     )
 )
 
+
 # ### Map the 77 Chicago community areas
 # 
 # Assign each scored visit with coordinates to its official polygon. Save a map and a complete area table showing counts and rates. Both notebooks use fixed color bands and the same 300-visit default. Grey represents limited coverage.
 
-# In[41]:
+# In[ ]:
 
 
 from matplotlib.colors import BoundaryNorm, ListedColormap
@@ -3018,11 +3057,12 @@ draw_community_map(
     'max',
 )
 
+
 # ### Map inspection density and failure rates within the era
 # 
 # Plot visits per hexagon on a logarithmic color scale. Compare three chronological subperiods using the same geographic extent and rate scale. Require at least 20 visits in each displayed rate hexagon.
 
-# In[42]:
+# In[ ]:
 
 
 from matplotlib.colors import Normalize
@@ -3084,11 +3124,12 @@ fig.suptitle(
 fig.savefig(era_output / 'inspection_density_and_hex_rates.png', dpi=160, bbox_inches='tight')
 plt.show()
 
+
 # ### Draw a chord diagram and animate the monthly trend
 # 
 # The chord diagram shows the strongest citation similarities among frequently cited items. Open the saved HTML file to replay the monthly failure trend in a browser.
 
-# In[43]:
+# In[ ]:
 
 
 # Open the saved HTML file to replay the monthly failure trend in a browser.
@@ -3176,6 +3217,496 @@ svg = f"""<svg viewBox="0 0 685 176" width="100%" role="img" aria-label="Animate
 )
 display(HTML(svg))
 
+
+# ## Chapter 10: Facility risk profiles and an improved classifier
+# 
+# This chapter adds two extensions to the assigned failure-rate analysis.
+# 
+# 1. **Facility risk profiles (K-means).** Each licensed facility is described once per calendar year by its facility type, the year, its community area (Chicago's equivalent of a borough), its count of failures in earlier years, its mix of inspection types and its mix of seasons. K-means groups these facility-years. WSS and the silhouette coefficient compare the number of clusters. Each cluster's own failure rate, which is not a clustering input, gives it a risk-level name.
+# 2. **An improved classifier.** The Chapter 5 classifiers used facility type, risk, inspection type, month and two history fields. This version adds more information that is known before a visit: the previous result, days since the previous visit, the number of earlier failures and conditional passes, the number of violations at the previous visit, the community area and the season. The same time split, model settings and selection rules apply, so the test scores are directly comparable.
+
+# ### Place every scored visit in a community area
+# 
+# The point-in-polygon test from the community-area map assigns each scored visit with coordinates to one of the 77 areas. Area 0 marks visits without usable coordinates. Both new sections reuse this table.
+
+# In[ ]:
+
+
+# Reuse the official polygons loaded for the community-area map.
+visit_points = (
+    scored.select('inspection_id', 'longitude', 'latitude')
+    .dropna(subset=['longitude', 'latitude'])
+    .toPandas()
+)
+point_xy = visit_points[['longitude', 'latitude']].to_numpy(dtype=float)
+point_area = np.zeros(len(point_xy), dtype=int)
+for area_number, details in sorted(areas.items()):
+    for exterior, *holes in details['parts']:
+        lower, upper = exterior.min(axis=0), exterior.max(axis=0)
+        candidates_in_box = np.flatnonzero(
+            (point_area == 0) & ((point_xy >= lower) & (point_xy <= upper)).all(axis=1)
+        )
+        if not len(candidates_in_box):
+            continue
+        points = point_xy[candidates_in_box]
+        inside = PolygonPath(exterior, closed=True).contains_points(points, radius=1e-10)
+        for hole in holes:
+            inside &= ~PolygonPath(hole, closed=True).contains_points(points)
+        point_area[candidates_in_box[inside]] = area_number
+visit_points['area'] = point_area
+visit_area = spark.createDataFrame(visit_points[['inspection_id', 'area']])
+scored_area = (
+    scored.join(visit_area, 'inspection_id', 'left')
+    .fillna(0, ['area'])
+    .withColumn(
+        'season',
+        F.when(F.col('month').isin(12, 1, 2), 'Winter')
+        .when(F.col('month').isin(3, 4, 5), 'Spring')
+        .when(F.col('month').isin(6, 7, 8), 'Summer')
+        .otherwise('Autumn'),
+    )
+    .cache()
+)
+area_matched = scored_area.filter(F.col('area') > 0).count()
+assert scored_area.count() == number_of_scored_inspections
+print(
+    f'Visits placed in a community area: {area_matched:,} of {number_of_scored_inspections:,} '
+    f'({area_matched / number_of_scored_inspections:.1%}).'
+)
+
+
+# ### Cluster facility-years into risk profiles with K-means
+# 
+# One row describes one licence in one calendar year. Its features are:
+# 
+# - **Facility type**: restaurant, grocery store, school or children's service, or other (four indicator columns).
+# - **Year** of the visits.
+# - **Community area**: the failure rate of the facility's area, computed from all other facilities in that area so a facility's own visits do not describe its neighbourhood.
+# - **Historical failure count**: failures at the same licence in earlier years, on a log scale.
+# - **Inspection type**: the shares of the year's visits that were canvass, complaint, licence and re-inspection visits.
+# - **Season**: the shares of the year's visits in winter, spring, summer and autumn.
+# 
+# The features are standardised so each has mean 0 and standard deviation 1. K-means runs for k = 2 to 8. WSS (within-cluster sum of squares) falls as k grows; the silhouette coefficient, from −1 to 1, measures how well separated the clusters are. The notebook keeps the k between 3 and 6 with the highest silhouette, so that at least three risk levels can be named, and skips any k that leaves a cluster with fewer than 1% of the facility-years, because a handful of unusual rows cannot describe a risk level. The year's failure rate is **not** a clustering input. It is used afterwards to measure each cluster's risk and to name it.
+
+# In[ ]:
+
+
+from pyspark.ml.clustering import KMeans
+from pyspark.ml.evaluation import ClusteringEvaluator
+from pyspark.ml.feature import StandardScaler as FeatureScaler, VectorAssembler as FeatureAssembler
+
+facility_group = (
+    F.when(F.col('facility').contains('RESTAURANT'), 'Restaurant')
+    .when(F.col('facility').contains('GROCERY'), 'Grocery store')
+    .when(
+        F.col('facility').rlike('SCHOOL|CHILDREN|DAYCARE|DAY CARE'),
+        'School or children',
+    )
+    .otherwise('Other')
+)
+visit_kind = (
+    scored_area.filter(F.col('licence') > 0)
+    .withColumn('facility_group', facility_group)
+    .withColumn('type_upper', F.upper(F.col('inspection_type')))
+    .withColumn('reinspection', F.col('type_upper').rlike('RE-?INSP').cast('int'))
+    .withColumn(
+        'kind',
+        F.when(F.col('type_upper').contains('COMPLAINT'), 'complaint')
+        .when(F.col('type_upper').contains('LICENSE'), 'license')
+        .when(F.col('type_upper').contains('CANVASS'), 'canvass')
+        .otherwise('other_type'),
+    )
+)
+by_year = Window.partitionBy('licence', 'year')
+facility_year = (
+    visit_kind.groupBy('licence', 'year')
+    .agg(
+        F.count('*').alias('visits'),
+        F.sum('failed').alias('failures'),
+        F.mode('facility_group').alias('facility_group'),
+        F.mode('area').alias('area'),
+        *[
+            F.avg((F.col('kind') == k).cast('int')).alias(f'{k}_share')
+            for k in ('canvass', 'complaint', 'license')
+        ],
+        F.avg('reinspection').alias('reinspection_share'),
+        *[
+            F.avg((F.col('season') == s).cast('int')).alias(f'{s.lower()}_share')
+            for s in ('Winter', 'Spring', 'Summer', 'Autumn')
+        ],
+    )
+)
+earlier_years = (
+    Window.partitionBy('licence').orderBy('year').rowsBetween(Window.unboundedPreceding, -1)
+)
+area_totals = facility_year.groupBy('area').agg(
+    F.sum('visits').alias('area_visits'), F.sum('failures').alias('area_failures')
+)
+citywide_rate = number_of_failed_inspections / number_of_scored_inspections
+facility_year = (
+    facility_year.withColumn(
+        'prior_failures', F.coalesce(F.sum('failures').over(earlier_years), F.lit(0))
+    )
+    .join(area_totals, 'area', 'left')
+    .withColumn(
+        'area_rate',
+        F.when(
+            (F.col('area') > 0) & (F.col('area_visits') - F.col('visits') >= 30),
+            (F.col('area_failures') - F.col('failures'))
+            / (F.col('area_visits') - F.col('visits')),
+        ).otherwise(F.lit(citywide_rate)),
+    )
+    .withColumn('log_prior_failures', F.log1p('prior_failures'))
+    .withColumn('failure_rate', F.col('failures') / F.col('visits'))
+    .withColumn('year_index', (F.col('year') - F.lit(int(scored.agg(F.min('year')).first()[0]))).cast('double'))
+)
+for group in ('Restaurant', 'Grocery store', 'School or children', 'Other'):
+    facility_year = facility_year.withColumn(
+        'is_' + group.lower().replace(' ', '_'), (F.col('facility_group') == group).cast('double')
+    )
+risk_features = [
+    'is_restaurant', 'is_grocery_store', 'is_school_or_children', 'is_other',
+    'year_index', 'area_rate', 'log_prior_failures',
+    'canvass_share', 'complaint_share', 'license_share', 'reinspection_share',
+    'winter_share', 'spring_share', 'summer_share', 'autumn_share',
+]
+risk_vectors = FeatureAssembler(inputCols=risk_features, outputCol='risk_raw').transform(facility_year)
+risk_scaler = FeatureScaler(inputCol='risk_raw', outputCol='risk_scaled', withMean=True, withStd=True).fit(risk_vectors)
+# One partition in a fixed order makes the K-means start, and so the clusters, repeat exactly on every run.
+risk_data = risk_scaler.transform(risk_vectors).repartition(1).sortWithinPartitions('licence', 'year').cache()
+facility_years = risk_data.count()
+
+silhouette_evaluator = ClusteringEvaluator(
+    featuresCol='risk_scaled', predictionCol='prediction', metricName='silhouette',
+    distanceMeasure='squaredEuclidean',
+)
+risk_runs, risk_models = [], {}
+for k in range(2, 9):
+    model = KMeans(k=k, seed=SEED, initMode='k-means||', maxIter=40, featuresCol='risk_scaled').fit(risk_data)
+    risk_runs.append(
+        {
+            'k': k,
+            'wss': model.summary.trainingCost,
+            'silhouette': silhouette_evaluator.evaluate(model.transform(risk_data)),
+            'smallest_cluster_share': min(model.summary.clusterSizes) / facility_years,
+        }
+    )
+    risk_models[k] = model
+risk_search = pd.DataFrame(risk_runs)
+usable = risk_search[risk_search.k.between(3, 6) & (risk_search.smallest_cluster_share >= 0.01)]
+if usable.empty:
+    usable = risk_search[risk_search.k.between(3, 6)]
+risk_k = int(usable.sort_values('silhouette', ascending=False).k.iloc[0])
+risk_search['chosen'] = risk_search.k == risk_k
+risk_search.to_csv(era_output / 'facility_risk_k_search.csv', index=False)
+print(f'Facility-years clustered: {facility_years:,} | chosen k = {risk_k} '
+      '(best silhouette for k = 3 to 6 with every cluster holding at least 1% of facility-years)')
+display(risk_search.round(4))
+
+risk_model = risk_models[risk_k]
+assigned_risk = risk_model.transform(risk_data).withColumnRenamed('prediction', 'cluster').cache()
+risk_profiles = (
+    assigned_risk.groupBy('cluster')
+    .agg(
+        F.count('*').alias('facility_years'),
+        F.sum('visits').alias('visits'),
+        F.sum('failures').alias('failures'),
+        *[F.avg(c).alias(c) for c in risk_features if c != 'year_index'],
+        F.avg('prior_failures').alias('mean_prior_failures'),
+        F.avg('year').alias('mean_year'),
+    )
+    .toPandas()
+)
+risk_profiles['failure_rate'] = risk_profiles.failures / risk_profiles.visits
+risk_profiles = risk_profiles.sort_values('failure_rate').reset_index(drop=True)
+level_names = {
+    3: ['Low risk', 'Medium risk', 'High risk'],
+    4: ['Low risk', 'Medium risk', 'High risk', 'Very high risk'],
+    5: ['Very low risk', 'Low risk', 'Medium risk', 'High risk', 'Very high risk'],
+    6: ['Very low risk', 'Low risk', 'Medium risk', 'Elevated risk', 'High risk', 'Very high risk'],
+}[risk_k]
+risk_profiles['risk_level'] = level_names
+describe = {
+    'is_restaurant': 'restaurants', 'is_grocery_store': 'grocery stores',
+    'is_school_or_children': 'schools/children', 'is_other': 'other facility types',
+    'area_rate': 'high-failure areas', 'log_prior_failures': 'many earlier failures',
+    'complaint_share': 'complaint visits', 'license_share': 'licence visits',
+    'canvass_share': 'routine canvass visits', 'reinspection_share': 're-inspections',
+    'winter_share': 'winter visits', 'spring_share': 'spring visits',
+    'summer_share': 'summer visits', 'autumn_share': 'autumn visits',
+}
+centres = pd.DataFrame(risk_model.clusterCenters(), columns=risk_features)
+risk_profiles['profile'] = [
+    ', '.join(
+        describe[c] for c in centres.loc[cluster].drop('year_index').sort_values(ascending=False).index[:2]
+    )
+    for cluster in risk_profiles.cluster
+]
+risk_profiles['share_of_facility_years'] = risk_profiles.facility_years / facility_years
+assert risk_profiles.visits.sum() == assigned_risk.agg(F.sum('visits')).first()[0]
+risk_profiles.to_csv(era_output / 'facility_risk_profiles.csv', index=False)
+display(
+    risk_profiles[
+        ['risk_level', 'cluster', 'facility_years', 'visits', 'failures', 'failure_rate',
+         'mean_prior_failures', 'complaint_share', 'area_rate', 'profile']
+    ].round(4)
+)
+
+fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), layout='constrained')
+axes[0].plot(risk_search.k, risk_search.wss, 'o-', color='#2f6690')
+axes[0].axvline(risk_k, linestyle='--', color='grey')
+axes[0].set(xlabel='Number of clusters (k)', ylabel='WSS', title='Elbow: within-cluster sum of squares')
+axes[1].plot(risk_search.k, risk_search.silhouette, 'o-', color='#c0392b')
+axes[1].axvline(risk_k, linestyle='--', color='grey')
+axes[1].set(xlabel='Number of clusters (k)', ylabel='Silhouette coefficient', title='Silhouette by k')
+colours = plt.get_cmap('YlOrRd')(np.linspace(0.25, 0.95, risk_k))
+bars = axes[2].barh(risk_profiles.risk_level, 100 * risk_profiles.failure_rate, color=colours)
+axes[2].axvline(100 * citywide_rate, linestyle=':', color='grey', label='Period failure rate')
+for bar, n in zip(bars, risk_profiles.facility_years):
+    axes[2].text(bar.get_width() + 0.4, bar.get_y() + bar.get_height() / 2, f'{n:,} facility-years', va='center', fontsize=8)
+axes[2].set(xlabel='Failure rate inside the cluster (%)', title=f'Risk levels at k = {risk_k}')
+axes[2].legend(fontsize=8, loc='lower right')
+fig.suptitle(f'{DISPLAY_ERA} · Facility risk profiles from K-means')
+fig.savefig(era_output / 'facility_risk_profiles.png', dpi=160, bbox_inches='tight')
+plt.show()
+
+top_levels = level_names[-2:]
+level_of_cluster = dict(zip(risk_profiles.cluster, risk_profiles.risk_level))
+area_risk = (
+    assigned_risk.filter(F.col('area') > 0)
+    .select('area', 'cluster')
+    .toPandas()
+    .assign(risk_level=lambda d: d.cluster.map(level_of_cluster))
+    .groupby('area')
+    .agg(facility_years=('cluster', 'size'), high_risk=('risk_level', lambda s: s.isin(top_levels).sum()))
+)
+area_risk['high_risk_share'] = area_risk.high_risk / area_risk.facility_years
+area_risk = area_risk.join(pd.Series({a: d['name'] for a, d in areas.items()}, name='community'))
+area_risk.to_csv(era_output / 'facility_risk_by_area.csv')
+share_bands = [0, 10, 20, 30, 40, 50, 70]
+share_palette = ListedColormap(plt.get_cmap('PuRd')(np.linspace(0.2, 0.95, len(share_bands) - 1)))
+draw_community_map(
+    (100 * area_risk.high_risk_share.where(
+        community.set_index('area').displayed.reindex(area_risk.index, fill_value=False)
+    )).to_dict(),
+    share_palette,
+    BoundaryNorm(share_bands, share_palette.N, clip=True),
+    f'Facility-years in the two highest risk levels (%)',
+    f'{DISPLAY_ERA} · Where high-risk facility profiles are',
+    era_output / 'facility_risk_map.png',
+    share_bands,
+    'max',
+)
+risk_data.unpersist()
+assigned_risk.unpersist()
+
+
+# ### Improve the classifiers with more pre-visit history
+# 
+# Every new feature is known before the visit starts:
+# 
+# - **Previous result** of the same licence (Pass, Pass with Conditions, Fail, or no earlier visit).
+# - **Days since the previous visit** (log scale) and an indicator for any earlier visit.
+# - **Earlier failures** (log count) and the **share of earlier conditional passes**.
+# - **Violations recorded at the previous visit** (log count). Today's violations stay excluded.
+# - **Community area** and **season** as categories.
+# 
+# The training, validation and test dates, the model settings, the selection by validation average precision and the F1 threshold are the same as in Chapter 5. One extra gradient-boosted setting with 60 trees is added to the candidates. Accuracy is shown beside the accuracy of predicting that every visit passes, because about four in five visits do not fail. Precision in the top 10% of scores shows how many of the visits an inspector would check first actually fail.
+# 
+# We retrain the six classifiers on the same splits, first with the original inputs and then with the added visit history, so the two versions can be compared directly. The original-input scores match Chapter 5.
+
+# In[ ]:
+
+
+from pyspark.ml.feature import OneHotEncoder as Encoder2, StandardScaler as Scaler2, StringIndexer as Indexer2, VectorAssembler as Assembler2
+from sklearn.metrics import accuracy_score
+
+# Free Spark memory held by earlier chapters. Anything dropped here is recomputed if a later cell needs it.
+spark.catalog.clearCache()
+scored = scored.cache()
+scored_area = scored_area.cache()
+
+violation_items = F.when(
+    F.col('violations').isNull() | (F.length(F.trim(F.col('violations'))) == 0), F.lit(0)
+).otherwise(F.size(F.split(F.col('violations'), r'\|')))
+daily_detail = (
+    scored_area.filter(F.col('licence') > 0)
+    .withColumn('violation_items', violation_items)
+    .groupBy('licence', 'date')
+    .agg(
+        F.count('*').alias('daily_count'),
+        F.sum('failed').alias('daily_failed'),
+        F.sum((F.col('outcome') == 'Pass w/ Conditions').cast('int')).alias('daily_conditional'),
+        F.sum('violation_items').alias('daily_violations'),
+    )
+)
+by_licence = Window.partitionBy('licence').orderBy('date')
+history_more = daily_detail.select(
+    'licence',
+    'date',
+    F.coalesce(F.sum('daily_count').over(earlier), F.lit(0)).alias('prior_count'),
+    F.coalesce(F.sum('daily_failed').over(earlier), F.lit(0)).alias('prior_failed'),
+    F.coalesce(F.sum('daily_conditional').over(earlier), F.lit(0)).alias('prior_conditional'),
+    F.lag('date').over(by_licence).alias('previous_date'),
+    F.lag('daily_failed').over(by_licence).alias('previous_failed'),
+    F.lag('daily_conditional').over(by_licence).alias('previous_conditional'),
+    F.lag('daily_violations').over(by_licence).alias('previous_violations'),
+)
+features_more = (
+    scored_area.select('licence', 'date', 'facility', 'risk', 'inspection_type', 'month', 'season', 'area', 'failed')
+    .join(history_more, ['licence', 'date'], 'left')
+    .fillna(0, ['prior_count', 'prior_failed', 'prior_conditional'])
+    .withColumn(
+        'previous_result',
+        F.when(F.col('previous_date').isNull(), 'No earlier visit')
+        .when(F.col('previous_failed') > 0, 'Fail')
+        .when(F.col('previous_conditional') > 0, 'Pass w/ Conditions')
+        .otherwise('Pass'),
+    )
+    .withColumn('has_history', (F.col('prior_count') > 0).cast('double'))
+    .withColumn('log_days_since', F.log1p(F.coalesce(F.datediff('date', 'previous_date'), F.lit(0))))
+    .withColumn('log_previous_violations', F.log1p(F.coalesce('previous_violations', F.lit(0))))
+    .withColumn('log_prior_count', F.log1p('prior_count'))
+    .withColumn('log_prior_failed', F.log1p('prior_failed'))
+    .withColumn('prior_rate', F.when(F.col('prior_count') > 0, F.col('prior_failed') / F.col('prior_count')).otherwise(0.0))
+    .withColumn(
+        'prior_conditional_rate',
+        F.when(F.col('prior_count') > 0, F.col('prior_conditional') / F.col('prior_count')).otherwise(0.0),
+    )
+    .withColumn('area_name', F.col('area').cast('string'))
+    .withColumn('label', F.col('failed').cast('double'))
+    .cache()
+)
+assert features_more.count() == number_of_scored_inspections
+training_more = features_more.filter(F.col('date') < VALIDATION_START)
+validation_more = features_more.filter((F.col('date') >= VALIDATION_START) & (F.col('date') < TEST_START))
+test_more = features_more.filter(F.col('date') >= TEST_START)
+categories_more = ['facility', 'risk', 'inspection_type', 'previous_result', 'area_name', 'season']
+numeric_more = [
+    'month', 'log_prior_count', 'prior_rate', 'log_prior_failed', 'prior_conditional_rate',
+    'log_days_since', 'log_previous_violations', 'has_history',
+]
+preprocess_more = Pipeline(
+    stages=[
+        *[Indexer2(inputCol=c, outputCol=c + '_index', handleInvalid='keep') for c in categories_more],
+        Encoder2(
+            inputCols=[c + '_index' for c in categories_more],
+            outputCols=[c + '_vector' for c in categories_more],
+            handleInvalid='keep',
+        ),
+        Assembler2(inputCols=[c + '_vector' for c in categories_more] + numeric_more, outputCol='features'),
+        Scaler2(inputCol='features', outputCol='scaled_features', withMean=False, withStd=True),
+    ]
+).fit(training_more)
+fit_more, validation_data_more, test_data_more = [
+    preprocess_more.transform(block).select('label', 'features', 'scaled_features').cache()
+    for block in (training_more, validation_more, test_more)
+]
+sizes_more = [block.count() for block in (fit_more, validation_data_more, test_data_more)]
+assert sizes_more == split_sizes, 'The improved features must use exactly the same visits as Chapter 5.'
+input_size_more = int(fit_more.schema['scaled_features'].metadata['ml_attr']['num_attrs'])
+print('Train / validation / test:', sizes_more, '| features per visit:', input_size_more, 'instead of',
+      int(fit_data.schema['scaled_features'].metadata['ml_attr']['num_attrs']))
+
+candidates_more = {
+    'Logistic Regression': [
+        (f'L2={reg:g}', LogisticRegression(featuresCol='scaled_features', maxIter=40, regParam=reg, elasticNetParam=0.0))
+        for reg in (0.0, 0.01, 0.1, 1.0)
+    ],
+    'Decision Tree': [(f'depth={d}', DecisionTreeClassifier(maxDepth=d, seed=SEED)) for d in (5, 10)],
+    'Random Forest': [('50 trees, depth=8', RandomForestClassifier(numTrees=50, maxDepth=8, seed=SEED))],
+    'GBT': [
+        ('20 iterations, depth=5', GBTClassifier(maxIter=20, maxDepth=5, seed=SEED)),
+        ('60 iterations, depth=5', GBTClassifier(maxIter=60, maxDepth=5, stepSize=0.1, seed=SEED)),
+    ],
+}
+if RUN_EXTRA_CLASSIFIERS:
+    candidates_more['Linear SVM'] = [('L2=0.1', LinearSVC(featuresCol='scaled_features', maxIter=25, regParam=0.1))]
+    candidates_more['Neural Network'] = [
+        ('8 hidden units', MultilayerPerceptronClassifier(
+            featuresCol='scaled_features', layers=[input_size_more, 8, 2], maxIter=30, seed=SEED))
+    ]
+
+fitted_more = {}
+for name, settings in candidates_more.items():
+    best = None
+    for setting, estimator in settings:
+        model = estimator.fit(fit_more)
+        margin = name == 'Linear SVM'
+        labels, scores = prediction_arrays(model, validation_data_more, margin)
+        validation_ap = average_precision_score(labels, scores)
+        if best is None or validation_ap > best['validation_ap']:
+            threshold, validation_f1 = f1_cutoff(labels, scores)
+            best = {'setting': setting, 'model_object': model, 'margin': margin,
+                    'validation_ap': validation_ap, 'threshold': threshold}
+    fitted_more[name] = best
+
+
+def scoreboard(labels, scores, threshold):
+    predictions = (scores >= threshold).astype(int)
+    top = np.argsort(-scores)[: max(1, int(round(0.10 * len(scores))))]
+    return {
+        'test_ap': average_precision_score(labels, scores),
+        'test_auc': roc_auc_score(labels, scores),
+        'test_accuracy': accuracy_score(labels, predictions),
+        'test_precision': precision_score(labels, predictions, zero_division=0),
+        'test_recall': recall_score(labels, predictions, zero_division=0),
+        'test_f1': f1_score(labels, predictions, zero_division=0),
+        'precision_top_10pct': labels[top].mean(),
+    }
+
+
+comparison_rows = []
+for name, choice in fitted_more.items():
+    labels, scores = prediction_arrays(choice['model_object'], test_data_more, choice['margin'])
+    improved = scoreboard(labels, scores, choice['threshold'])
+    base_labels, base_scores = test_curves[name]
+    baseline = scoreboard(base_labels, base_scores, fitted[name]['threshold'])
+    for version, values, setting in (('Original inputs', baseline, fitted[name]['setting']),
+                                     ('With visit history', improved, choice['setting'])):
+        comparison_rows.append({'model': name, 'version': version, 'setting': setting,
+                                'test_n': len(labels), 'always_pass_accuracy': 1 - labels.mean(), **values})
+improved_comparison = pd.DataFrame(comparison_rows)
+improved_comparison.to_csv(era_output / 'improved_model_comparison.csv', index=False)
+wide = improved_comparison.pivot(index='model', columns='version',
+                                 values=['test_ap', 'test_auc', 'test_accuracy', 'test_precision', 'precision_top_10pct'])
+wide = wide.sort_values(('test_ap', 'With visit history'), ascending=False)
+best_improved = wide.index[0]
+print('Best improved model by test AP:', best_improved)
+display(wide.round(4))
+
+fig, axes = plt.subplots(1, 3, figsize=(15, 4.4), layout='constrained')
+order = list(wide.index)
+x = np.arange(len(order))
+for ax, metric, title in zip(
+    axes,
+    ['test_ap', 'test_precision', 'precision_top_10pct'],
+    ['Test average precision', 'Test precision at the F1 threshold', 'Precision in the top 10% of scores'],
+):
+    before_values = wide[(metric, 'Original inputs')].reindex(order)
+    after_values = wide[(metric, 'With visit history')].reindex(order)
+    ax.bar(x - 0.2, before_values, 0.4, label='Original inputs', color='#9fb4c7')
+    ax.bar(x + 0.2, after_values, 0.4, label='With visit history', color='#2f6690')
+    ax.set_xticks(x, order, rotation=30, ha='right', fontsize=8)
+    ax.set_title(title, fontsize=10)
+    ax.set_ylim(0, max(after_values.max(), before_values.max()) * 1.18)
+axes[0].axhline(1 - improved_comparison.always_pass_accuracy.iloc[0], linestyle=':', color='grey', label='Failure share')
+axes[0].legend(fontsize=8)
+fig.suptitle(f'{DISPLAY_ERA} · Same test visits, more pre-visit history')
+fig.savefig(era_output / 'improved_model_comparison.png', dpi=160, bbox_inches='tight')
+plt.show()
+
+gbt_more = fitted_more['GBT']['model_object']
+attributes = fit_more.schema['features'].metadata['ml_attr']['attrs']
+names_by_index = {a['idx']: a['name'] for kind in attributes.values() for a in kind}
+importance = pd.Series(gbt_more.featureImportances.toArray(),
+                       index=[names_by_index.get(i, str(i)) for i in range(input_size_more)])
+group_of = lambda n: next((c for c in categories_more if n.startswith(c + '_vector')), n)
+grouped_importance = importance.groupby(importance.index.map(group_of)).sum().sort_values(ascending=False)
+grouped_importance.rename('gbt_split_importance').to_csv(era_output / 'improved_gbt_feature_importance.csv')
+display(grouped_importance.round(4).to_frame('GBT split importance'))
+
+
 # ## Save this era's results
 # 
 # The period summary contains aggregate counts, scores and cluster sizes. The post-policy notebook reads both period summaries from the shared results folder. Inspection IDs and licence-level predictions are excluded from the comparison bundle.
@@ -3184,7 +3715,7 @@ display(HTML(svg))
 # 
 # Export the outcome counts, models, clusters and recommendation scores. The post-policy notebook reads the pre-policy summary from this results folder.
 
-# In[44]:
+# In[ ]:
 
 
 # The other period reads these aggregate results from disk.
@@ -3253,6 +3784,7 @@ print(
 print(f'Chosen classifier: {winner}; test AP = {model_results.iloc[0].test_ap:.3f}.')
 print('Saved comparison bundle:', summary_path)
 
+
 # ## Final comparison: What changed around 1 July 2018?
 # 
 # The full-period comparison shows the overall change. A sensitivity check aligns 24 months on either side of the exact policy date (July 2016–June 2018 vs July 2018–June 2020). A second check standardizes the matched-window rates to a common pooled mix of facility types with at least 100 scored visits in each window. Shared-type coverage is reported for both windows. These are observational comparisons. Changes in inspection mix, scheduling, seasonality or other events, including the beginning of the pandemic in the later matched window, can also affect results. Violation codes and learned cluster labels are era-specific.
@@ -3261,7 +3793,7 @@ print('Saved comparison bundle:', summary_path)
 # 
 # Read the outcome changes in percentage points, with the counts beside them. Compare the full periods with one- and two-year windows and a common facility mix. The comparison describes observed differences around the policy date.
 
-# In[45]:
+# In[ ]:
 
 
 pre_path = output / 'before' / 'summary.json'
@@ -3521,11 +4053,12 @@ else:
     )
     plt.show()
 
+
 # ### Test both fitted Spark models on both held-out periods
 # 
 # This 2×2 test uses identical held-out rows for each pair of models within a test period. It applies each model’s original encoder and frozen threshold. The main comparisons are the two scores within each column. Previously unseen categories follow the fitted encoder’s unknown-category rule.
 
-# In[46]:
+# In[ ]:
 
 
 # This 2×2 test uses identical held-out rows for each pair of models within a test period.
@@ -3683,11 +4216,12 @@ else:
     )
     plt.show()
 
+
 # ### Compare seasonal outcomes, risk and repeat failures
 # 
 # Compare counts and failure or conditional-pass shares for shared risk levels, inspection types, facility types, and previous-day categories. Compare the same calendar months across eras. Citation counts per visit use the available parsed records. Violation codes themselves are era-specific.
 
-# In[47]:
+# In[ ]:
 
 
 source = output / 'before'
@@ -3783,11 +4317,12 @@ else:
         )
         display(citation_change.round(3))
 
+
 # ### Compare community-area failure rates across the cutoff
 # 
 # Match area codes across the two era tables. The change map uses areas that meet the count threshold in both periods. These rates describe observed visits and can reflect changes in inspection mix.
 
-# In[48]:
+# In[ ]:
 
 
 # Match area codes across the two era tables.
@@ -3818,6 +4353,7 @@ if earlier_areas_file.is_file():
 else:
     print('Run the pre-policy notebook first to create the earlier community-area table.')
 
+
 # ### Compare the same establishments across the policy change
 # 
 # Match scored inspections by positive license number and normalized address. Require the same normalized business name, a scored inspection in both 2010 and 2026, and at least three scored visits on each side of 1 July 2018. Include restaurants, grocery stores, bakeries and convenience stores with a consistent facility type in the comparison windows.
@@ -3825,7 +4361,7 @@ else:
 # Use the 12 months on each side of the cutoff. The table shows all three scored outcomes and ranks five examples by inspection coverage before considering their outcomes. The full matching cohort is saved in the results folder. The cutoff comparison describes observed visits. The 2010 and 2026 records establish that the locations were inspected in those years. They cannot establish continuous operation or attribute a change to the policy.
 # 
 
-# In[49]:
+# In[ ]:
 
 
 # The licence and address identify a location; the name check limits mismatches.
@@ -3977,11 +4513,12 @@ display(
     ].round(2)
 )
 
+
 # ### Draw the report figures from the saved tables
 # 
 # These figures appear in the written report. The cell reads only the CSV files that both period notebooks saved, so it can be run again on its own after a restart. Each figure is saved in the `report_figures` folder inside the results folder.
 
-# In[50]:
+# In[ ]:
 
 
 # Every report figure below is rebuilt from saved CSVs, so the numbers can be checked against the tables.
@@ -4137,6 +4674,49 @@ plt.show()
 print('Report figures saved to:', report_figures)
 print(sorted(item.name for item in report_figures.glob('*.png')))
 
+
+# ### Compare the extensions across the two periods
+# 
+# The two period notebooks each saved their facility risk profiles and improved-model scores. This cell reads both and lines them up.
+
+# In[ ]:
+
+
+extension_rows = []
+for era_name in ('before', 'after'):
+    comparison_file = output / era_name / 'improved_model_comparison.csv'
+    profile_file = output / era_name / 'facility_risk_profiles.csv'
+    if not (comparison_file.is_file() and profile_file.is_file()):
+        print('Run the', era_name, 'notebook first to compare the extensions.')
+        continue
+    scores = pd.read_csv(comparison_file).assign(period=era_name)
+    extension_rows.append(scores)
+    profiles = pd.read_csv(profile_file)
+    print(f'\n{era_name.title()} July 2018 · facility risk profiles')
+    display(profiles[['risk_level', 'facility_years', 'visits', 'failures', 'failure_rate', 'profile']].round(4))
+if len(extension_rows) == 2:
+    extension_scores = pd.concat(extension_rows, ignore_index=True)
+    extension_scores.to_csv(output / 'comparison_improved_models.csv', index=False)
+    summary = extension_scores.pivot_table(
+        index=['model', 'version'], columns='period',
+        values=['test_ap', 'test_precision', 'precision_top_10pct', 'test_accuracy'],
+    )
+    display(summary.round(4))
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), layout='constrained', sharey=True)
+    for ax, era_name in zip(axes, ('before', 'after')):
+        block = extension_scores[extension_scores.period == era_name].pivot(index='model', columns='version', values='test_ap')
+        block = block.sort_values('With visit history', ascending=False)
+        x = np.arange(len(block))
+        ax.bar(x - 0.2, block['Original inputs'], 0.4, color='#9fb4c7', label='Original inputs')
+        ax.bar(x + 0.2, block['With visit history'], 0.4, color='#2f6690', label='With visit history')
+        ax.set_xticks(x, block.index, rotation=30, ha='right', fontsize=8)
+        ax.set_title('Before July 2018' if era_name == 'before' else 'From July 2018')
+    axes[0].set_ylabel('Test average precision')
+    axes[0].legend(fontsize=8)
+    fig.savefig(output / 'comparison_improved_models.png', dpi=160, bbox_inches='tight')
+    plt.show()
+
+
 # ## References and repeatability
 # 
 # - City of Chicago Data Portal, Food Inspections, dataset 4ijn-s7e5. Snapshot dated 13 November 2026. The City documents the 1 July 2018 procedure change on the dataset page.
@@ -4147,7 +4727,8 @@ print(sorted(item.name for item in report_figures.glob('*.png')))
 # 
 # Stop Spark and release its resources after the tables and figures have been created.
 
-# In[51]:
+# In[ ]:
 
 
 spark.stop()
+
