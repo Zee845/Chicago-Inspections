@@ -1,0 +1,20 @@
+{
+  "raw_rows": 318244,
+  "duplicates_removed": 106,
+  "before": 172789,
+  "after": 145349,
+  "placeholder_licenses_retained": 840,
+  "distinct_raw_inspection_ids": 318244,
+  "cleaned_rows": 318138,
+  "policy_date": "2018-07-01",
+  "cleaned_date_ranges": {
+    "after": [
+      "2018-07-03",
+      "2026-11-10"
+    ],
+    "before": [
+      "2010-01-04",
+      "2018-06-29"
+    ]
+  }
+}

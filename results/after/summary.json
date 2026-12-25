@@ -1,0 +1,2553 @@
+{
+  "era": "after",
+  "policy_date": "2018-07-01",
+  "source_file": "food_inspections_from_2018-07-01.csv",
+  "observed_start": "2018-07-03",
+  "observed_end": "2026-11-10",
+  "era_rows": 145349,
+  "scored": 121946,
+  "failures": 27719,
+  "outcomes": {
+    "Pass": 63622,
+    "Pass w/ Conditions": 30605,
+    "Fail": 27719
+  },
+  "matched_start": "2018-07-01",
+  "matched_end_exclusive": "2020-07-01",
+  "matched_outcomes": {
+    "Pass": 8430,
+    "Pass w/ Conditions": 14608,
+    "Fail": 6719
+  },
+  "matched_facilities": [
+    {
+      "facility": "GAS STATION",
+      "inspections": 22,
+      "failures": 7
+    },
+    {
+      "facility": "CHILDREN'S SERVICES FACILITY",
+      "inspections": 1079,
+      "failures": 187
+    },
+    {
+      "facility": "TAVERN",
+      "inspections": 43,
+      "failures": 18
+    },
+    {
+      "facility": "DRUG STORE",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "DAYCARE (UNDER 2 YEARS)",
+      "inspections": 28,
+      "failures": 8
+    },
+    {
+      "facility": "REHAB CENTER",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "HERBALIFE/ZUMBA",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "DONUT SHOP",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CHURCH (SPECIAL EVENTS)",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "SENIOR DAY CARE",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "CHURCH",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "STADIUM",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "ADULT DAYCARE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "BANQUET ROOM",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "RESTAURANT",
+      "inspections": 19974,
+      "failures": 4317
+    },
+    {
+      "facility": "CATERING",
+      "inspections": 186,
+      "failures": 28
+    },
+    {
+      "facility": "BAKERY",
+      "inspections": 439,
+      "failures": 130
+    },
+    {
+      "facility": "HOSPITAL",
+      "inspections": 122,
+      "failures": 20
+    },
+    {
+      "facility": "SHARED KITCHEN",
+      "inspections": 41,
+      "failures": 8
+    },
+    {
+      "facility": "MOBILE PREPARED FOOD VENDOR",
+      "inspections": 38,
+      "failures": 6
+    },
+    {
+      "facility": "MOBILE FOOD PREPARER",
+      "inspections": 130,
+      "failures": 35
+    },
+    {
+      "facility": "GROCERY/DOLLAR STORE",
+      "inspections": 5,
+      "failures": 3
+    },
+    {
+      "facility": "GROCERY STORE/GAS STATION",
+      "inspections": 7,
+      "failures": 2
+    },
+    {
+      "facility": "HERBALIFE",
+      "inspections": 8,
+      "failures": 2
+    },
+    {
+      "facility": "1023 CHILDERN'S SERVICES FACILITY",
+      "inspections": 8,
+      "failures": 3
+    },
+    {
+      "facility": "GOLDEN DINER",
+      "inspections": 117,
+      "failures": 27
+    },
+    {
+      "facility": "SHARED KITCHEN USER (LONG TERM)",
+      "inspections": 17,
+      "failures": 0
+    },
+    {
+      "facility": "CHARTER",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "DAYCARE COMBO 1586",
+      "inspections": 29,
+      "failures": 6
+    },
+    {
+      "facility": "BREWERY",
+      "inspections": 5,
+      "failures": 1
+    },
+    {
+      "facility": "BANQUETS",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "POP-UP FOOD ESTABLISHMENT USER-TIER II",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "VENDING COMMISSARY",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "RETAIL STORE OFFERS COOKING CLASSES",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "ASSISTED LIVING",
+      "inspections": 5,
+      "failures": 1
+    },
+    {
+      "facility": "DAYCARE NIGHT",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "DOLLAR TREE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "DOLLAR STORE WITH GROCERY",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY/RESTAURANT",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "SLAUGHTER HOUSE/ GROCERY",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "DOLLAR STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "BANQUET/KITCHEN",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "SPECIAL EVENT",
+      "inspections": 30,
+      "failures": 3
+    },
+    {
+      "facility": "LIQUOR/GROCERY STORE/BAR",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "CONVENIENCE",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "PRIVATE CLUB",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "RESTAURANT(PROTEIN SHAKE BAR)",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "15 MONTS TO 5 YEARS OLD",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "CUSTOM POULTRY SLAUGHTER",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "EVENT SPACE",
+      "inspections": 3,
+      "failures": 2
+    },
+    {
+      "facility": "CHILDRENS SERVICES FACILITY",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "THEATRE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "ROOF TOPS",
+      "inspections": 4,
+      "failures": 0
+    },
+    {
+      "facility": "FOOD BOOTH",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CHURCH/SPECIAL EVENTS",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY/BAKERY",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "FOOD PANTRY",
+      "inspections": 2,
+      "failures": 2
+    },
+    {
+      "facility": "SCHOOL CAFETERIA",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "FITNESS STUDIO",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "THEATER",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY STORE",
+      "inspections": 3683,
+      "failures": 1011
+    },
+    {
+      "facility": "LIQUOR",
+      "inspections": 107,
+      "failures": 42
+    },
+    {
+      "facility": "GAS STATION STORE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "STORE",
+      "inspections": 13,
+      "failures": 4
+    },
+    {
+      "facility": "DAYCARE (2 - 6 YEARS)",
+      "inspections": 261,
+      "failures": 41
+    },
+    {
+      "facility": "SCHOOL",
+      "inspections": 1913,
+      "failures": 468
+    },
+    {
+      "facility": "GAS STATION FOOD STORE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "COFFEE SHOP",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "LIQUOR STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "CONVENIENT STORE",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "HERBAL LIFE",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY/GAS STATION",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY & RESTAURANT",
+      "inspections": 5,
+      "failures": 2
+    },
+    {
+      "facility": "GROCERY(SUSHI PREP)",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "MOBILE FOOD DISPENSER",
+      "inspections": 51,
+      "failures": 12
+    },
+    {
+      "facility": "MILK TEA",
+      "inspections": 3,
+      "failures": 2
+    },
+    {
+      "facility": "HOSTEL",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "HERBAL DRINKS",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "ICE CREAM",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "UNIVERSITY CAFETERIA",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "1023 CHILDREN'S SERVICES FACILITY",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "AFTER SCHOOL PROGRAM",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "COMMISARY",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "ROOFTOPS",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "GYM STORE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "TOBACCO STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "JUICE BAR",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "LIVE POULTRY",
+      "inspections": 28,
+      "failures": 12
+    },
+    {
+      "facility": "CONVENIENCE/DRUG STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "GAS STATION/GROCERY",
+      "inspections": 6,
+      "failures": 1
+    },
+    {
+      "facility": "PACKAGED HEALTH FOODS",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "CONVENIENCE STORE",
+      "inspections": 8,
+      "failures": 3
+    },
+    {
+      "facility": "UNKNOWN",
+      "inspections": 27,
+      "failures": 6
+    },
+    {
+      "facility": "POULTRY SLAUGHTER",
+      "inspections": 5,
+      "failures": 2
+    },
+    {
+      "facility": "BANQUET HALL",
+      "inspections": 23,
+      "failures": 8
+    },
+    {
+      "facility": "LOUNGE/BANQUET HALL",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "JUICE BAR/GROCERY",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "GYM",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "ASSISTED LIVING SENIOR CARE",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY STORE/COOKING SCHOOL",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "1023-CHILDREN'S SERVICES FACILITY",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "DELI/BAKERY",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "HELICOPTER TERMINAL",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "CHURCH KITCHEN",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "DAY CARE 2-14",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "1475 LIQUOR",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "CHARTER SCHOOL CAFETERIA",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "OUTREACH CULINARY KITCHEN",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "CULINARY SCHOOL",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CHURCH/SPECIAL EVENT",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "KIOSK",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GAS STATION/FOOD",
+      "inspections": 1,
+      "failures": 1
+    },
+    {
+      "facility": "HOTEL",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "CANDY STORE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "DISTRIBUTION CENTER",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "LONG TERM CARE",
+      "inspections": 325,
+      "failures": 86
+    },
+    {
+      "facility": "CHARTER SCHOOL",
+      "inspections": 35,
+      "failures": 12
+    },
+    {
+      "facility": "DAYCARE 2 YRS TO 12 YRS",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "MFD TRUCK",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "NURSING HOME",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "PUBLIC SHCOOL",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "PALETERIA",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "MOBILE FOOD",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "RESTAURANT/BAR",
+      "inspections": 5,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY STORE /PHARMACY",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "EXERCISE AND NUTRITION BAR",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "NOT-FOR-PROFIT CLUB",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CATERED LIQUOR",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "ROOF TOP",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "A-NOT-FOR-PROFIT CHEF TRAINING PROGRAM",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "BAR",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "MOBILE DESSERTS VENDOR",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "REGULATED BUSINESS",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY(GAS STATION)",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "ANIMAL SHELTER CAFE PERMIT",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "DAYCARE ABOVE AND UNDER 2 YEARS",
+      "inspections": 524,
+      "failures": 106
+    },
+    {
+      "facility": "CATERING/BANQUET",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "COMMISSARY",
+      "inspections": 5,
+      "failures": 1
+    },
+    {
+      "facility": "GAS STATION/STORE",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "GAS STATION/RESTAURANT",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "MOBILE FROZEN DESSERTS VENDOR",
+      "inspections": 15,
+      "failures": 0
+    },
+    {
+      "facility": "WHOLESALE & RETAIL",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "SHELTER",
+      "inspections": 13,
+      "failures": 2
+    },
+    {
+      "facility": "POP-UP ESTABLISHMENT HOST-TIER II",
+      "inspections": 19,
+      "failures": 4
+    },
+    {
+      "facility": "COOKING SCHOOL",
+      "inspections": 5,
+      "failures": 0
+    },
+    {
+      "facility": "RESTAURANT/GROCERY STORE",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "BANQUET HALL/CATERING",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "DINING HALL",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "PRIVATE SCHOOL",
+      "inspections": 9,
+      "failures": 1
+    },
+    {
+      "facility": "HAIR SALON",
+      "inspections": 1,
+      "failures": 1
+    },
+    {
+      "facility": "SUSHI COUNTER",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "WRIGLEY ROOFTOP",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "ROOFTOP",
+      "inspections": 6,
+      "failures": 0
+    },
+    {
+      "facility": "DAYCARE",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "TEACHING SCHOOL",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "YOUTH HOUSING",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "CANDY SHOP",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY/TAQUERIA",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "EVENT VENU",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "CAFETERIA",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "RIVERWALK",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "WHOLESALE",
+      "inspections": 15,
+      "failures": 4
+    },
+    {
+      "facility": "FITNESS CENTER",
+      "inspections": 5,
+      "failures": 2
+    },
+    {
+      "facility": "GROCERY/DRUG STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY/DELI",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "UNUSED STORAGE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "SHARED KITCHEN USER (SHORT TERM)",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "ICE CREAM SHOP",
+      "inspections": 9,
+      "failures": 3
+    },
+    {
+      "facility": "BANQUET",
+      "inspections": 17,
+      "failures": 5
+    },
+    {
+      "facility": "PASTRY SCHOOL",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "HERBAL LIFE SHOP",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "BUTCHER SHOP",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GAS STATION/CONVENIENCE STORE",
+      "inspections": 5,
+      "failures": 2
+    },
+    {
+      "facility": "HIGH SCHOOL KITCHEN",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "AIRPORT LOUNGE",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "OTHER",
+      "inspections": 3,
+      "failures": 2
+    },
+    {
+      "facility": "SUPPORTIVE LIVING",
+      "inspections": 7,
+      "failures": 2
+    },
+    {
+      "facility": "LIQUOR/COFFEE KIOSK",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "FROZEN DESSERT PUSHCARTS",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CULINARY CLASS ROOMS",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "CANDY/GELATO",
+      "inspections": 2,
+      "failures": 1
+    }
+  ],
+  "facility_totals": [
+    {
+      "facility": "1023 CHILDERN'S SERVICES FACILITY",
+      "inspections": 16,
+      "failures": 4
+    },
+    {
+      "facility": "1023 CHILDREN'S SERVICES FACILITY",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "1023-CHILDREN'S SERVICES FACILITY",
+      "inspections": 7,
+      "failures": 1
+    },
+    {
+      "facility": "1475 LIQUOR",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "15 MONTS TO 5 YEARS OLD",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "A-NOT-FOR-PROFIT CHEF TRAINING PROGRAM",
+      "inspections": 9,
+      "failures": 2
+    },
+    {
+      "facility": "ADULT DAY SERVICE",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "ADULT DAYCARE",
+      "inspections": 18,
+      "failures": 1
+    },
+    {
+      "facility": "ADULT FAMILY CARE CENTER",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "AFTER SCHOOL PROGRAM",
+      "inspections": 8,
+      "failures": 1
+    },
+    {
+      "facility": "AIRPORT LOUNGE",
+      "inspections": 5,
+      "failures": 0
+    },
+    {
+      "facility": "ANIMAL SHELTER CAFE PERMIT",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "ARCHDIOCESE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "ART CENTER",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "ASSISTED LIVING",
+      "inspections": 21,
+      "failures": 6
+    },
+    {
+      "facility": "ASSISTED LIVING SENIOR CARE",
+      "inspections": 11,
+      "failures": 3
+    },
+    {
+      "facility": "BAKERY",
+      "inspections": 1703,
+      "failures": 437
+    },
+    {
+      "facility": "BANQUET",
+      "inspections": 50,
+      "failures": 9
+    },
+    {
+      "facility": "BANQUET HALL",
+      "inspections": 65,
+      "failures": 15
+    },
+    {
+      "facility": "BANQUET HALL/CATERING",
+      "inspections": 9,
+      "failures": 2
+    },
+    {
+      "facility": "BANQUET ROOM",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "BANQUET/KITCHEN",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "BANQUETS",
+      "inspections": 7,
+      "failures": 1
+    },
+    {
+      "facility": "BAR",
+      "inspections": 11,
+      "failures": 5
+    },
+    {
+      "facility": "BREWERY",
+      "inspections": 7,
+      "failures": 2
+    },
+    {
+      "facility": "BUTCHER SHOP",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "BUTCHER, DELI",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "CAFETERIA",
+      "inspections": 17,
+      "failures": 1
+    },
+    {
+      "facility": "CANDY SHOP",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "CANDY STORE",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "CANDY/GELATO",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "CATERED LIQUOR",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CATERING",
+      "inspections": 700,
+      "failures": 119
+    },
+    {
+      "facility": "CATERING/BANQUET",
+      "inspections": 6,
+      "failures": 0
+    },
+    {
+      "facility": "CATERING/CAFE",
+      "inspections": 6,
+      "failures": 2
+    },
+    {
+      "facility": "CHARTER",
+      "inspections": 12,
+      "failures": 3
+    },
+    {
+      "facility": "CHARTER SCHOOL",
+      "inspections": 114,
+      "failures": 27
+    },
+    {
+      "facility": "CHARTER SCHOOL CAFETERIA",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "CHILDREN'S SERVICES FACILITY",
+      "inspections": 4716,
+      "failures": 841
+    },
+    {
+      "facility": "CHILDRENS SERVICES FACILITY",
+      "inspections": 14,
+      "failures": 4
+    },
+    {
+      "facility": "CHURCH",
+      "inspections": 9,
+      "failures": 1
+    },
+    {
+      "facility": "CHURCH (FOOD PANTRY)",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CHURCH (SPECIAL EVENTS)",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "CHURCH FOOD PANTRY",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CHURCH KITCHEN",
+      "inspections": 11,
+      "failures": 4
+    },
+    {
+      "facility": "CHURCH/SPECIAL EVENT",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CHURCH/SPECIAL EVENTS",
+      "inspections": 6,
+      "failures": 0
+    },
+    {
+      "facility": "COFFEE AND/OR DRINKS",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "COFFEE KIOSK",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "COFFEE ROASTER",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "COFFEE SHOP",
+      "inspections": 20,
+      "failures": 8
+    },
+    {
+      "facility": "COMMISARY",
+      "inspections": 9,
+      "failures": 1
+    },
+    {
+      "facility": "COMMISSARY",
+      "inspections": 15,
+      "failures": 5
+    },
+    {
+      "facility": "CONVENIENCE",
+      "inspections": 4,
+      "failures": 0
+    },
+    {
+      "facility": "CONVENIENCE STORE",
+      "inspections": 13,
+      "failures": 5
+    },
+    {
+      "facility": "CONVENIENCE/DRUG STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "CONVENIENCE/GAS STATION",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "CONVENIENT STORE",
+      "inspections": 6,
+      "failures": 0
+    },
+    {
+      "facility": "COOKING CLASS",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "COOKING SCHOOL",
+      "inspections": 34,
+      "failures": 3
+    },
+    {
+      "facility": "CPS (CHARTER)",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "CULINARY CLASS ROOMS",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "CULINARY KITCHEN",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "CULINARY SCHOOL",
+      "inspections": 5,
+      "failures": 1
+    },
+    {
+      "facility": "CUSTOM POULTRY SLAUGHTER",
+      "inspections": 4,
+      "failures": 0
+    },
+    {
+      "facility": "DAY CARE 2-14",
+      "inspections": 9,
+      "failures": 0
+    },
+    {
+      "facility": "DAYCARE",
+      "inspections": 30,
+      "failures": 6
+    },
+    {
+      "facility": "DAYCARE (2 - 6 YEARS)",
+      "inspections": 891,
+      "failures": 180
+    },
+    {
+      "facility": "DAYCARE (UNDER 2 YEARS)",
+      "inspections": 97,
+      "failures": 21
+    },
+    {
+      "facility": "DAYCARE 2 YRS TO 12 YRS",
+      "inspections": 10,
+      "failures": 3
+    },
+    {
+      "facility": "DAYCARE ABOVE AND UNDER 2 YEARS",
+      "inspections": 2047,
+      "failures": 437
+    },
+    {
+      "facility": "DAYCARE COMBO 1586",
+      "inspections": 98,
+      "failures": 24
+    },
+    {
+      "facility": "DAYCARE NIGHT",
+      "inspections": 8,
+      "failures": 1
+    },
+    {
+      "facility": "DELI/BAKERY",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "DINING HALL",
+      "inspections": 13,
+      "failures": 1
+    },
+    {
+      "facility": "DISTILLERY WITH TASTING ROOM",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "DISTRIBUTION CENTER",
+      "inspections": 4,
+      "failures": 0
+    },
+    {
+      "facility": "DISTRIBUTION WAREHOUSE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "DOLLAR STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "DOLLAR STORE WITH GROCERY",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "DOLLAR TREE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "DONUT SHOP",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "DRUG STORE",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "DRUG STORE/GROCERY",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "ENTERTAINMENT VENUE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "EVENT CENTER",
+      "inspections": 8,
+      "failures": 2
+    },
+    {
+      "facility": "EVENT SPACE",
+      "inspections": 9,
+      "failures": 2
+    },
+    {
+      "facility": "EVENT VENU",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "EXERCISE AND NUTRITION BAR",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "FITNESS CENTER",
+      "inspections": 8,
+      "failures": 4
+    },
+    {
+      "facility": "FITNESS STUDIO",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "FLEA MARKET",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "FOOD BOOTH",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "FOOD HALL",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "FOOD PANTRY",
+      "inspections": 5,
+      "failures": 3
+    },
+    {
+      "facility": "FREE FOOD PANTRY",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "FROZEN DESSERT PUSHCARTS",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "GAS STATION",
+      "inspections": 87,
+      "failures": 26
+    },
+    {
+      "facility": "GAS STATION FOOD STORE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GAS STATION STORE",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "GAS STATION/CONVENIENCE STORE",
+      "inspections": 5,
+      "failures": 2
+    },
+    {
+      "facility": "GAS STATION/FOOD",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "GAS STATION/GROCERY",
+      "inspections": 13,
+      "failures": 4
+    },
+    {
+      "facility": "GAS STATION/MINI MART",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "GAS STATION/RESTAURANT",
+      "inspections": 5,
+      "failures": 1
+    },
+    {
+      "facility": "GAS STATION/STORE",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "GAS/MINI MART",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GOLDEN DINER",
+      "inspections": 402,
+      "failures": 69
+    },
+    {
+      "facility": "GREENHOUSE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY & LIQUOR STORE",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "GROCERY & RESTAURANT",
+      "inspections": 11,
+      "failures": 3
+    },
+    {
+      "facility": "GROCERY STORE",
+      "inspections": 12687,
+      "failures": 3195
+    },
+    {
+      "facility": "GROCERY STORE /PHARMACY",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY STORE PLUS WIRELESS STORE",
+      "inspections": 3,
+      "failures": 2
+    },
+    {
+      "facility": "GROCERY STORE/COOKING SCHOOL",
+      "inspections": 10,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY STORE/GAS STATION",
+      "inspections": 41,
+      "failures": 12
+    },
+    {
+      "facility": "GROCERY STORE/RESTAURANT",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY(GAS STATION)",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY(SUSHI PREP)",
+      "inspections": 10,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY/BAKERY",
+      "inspections": 10,
+      "failures": 2
+    },
+    {
+      "facility": "GROCERY/DELI",
+      "inspections": 4,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY/DOLLAR STORE",
+      "inspections": 5,
+      "failures": 3
+    },
+    {
+      "facility": "GROCERY/DRUG STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "GROCERY/GAS STATION",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "GROCERY/RESTAURANT",
+      "inspections": 13,
+      "failures": 5
+    },
+    {
+      "facility": "GROCERY/TAQUERIA",
+      "inspections": 6,
+      "failures": 0
+    },
+    {
+      "facility": "GYM",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "GYM STORE",
+      "inspections": 5,
+      "failures": 0
+    },
+    {
+      "facility": "HAIR SALON",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "HEALTH FOOD STORE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "HELICOPTER TERMINAL",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "HERBAL DRINKS",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "HERBAL LIFE",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "HERBAL LIFE SHOP",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "HERBALIFE",
+      "inspections": 19,
+      "failures": 6
+    },
+    {
+      "facility": "HERBALIFE NUTRITION",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "HERBALIFE/ZUMBA",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "HIGH SCHOOL KITCHEN",
+      "inspections": 5,
+      "failures": 1
+    },
+    {
+      "facility": "HOSPITAL",
+      "inspections": 521,
+      "failures": 91
+    },
+    {
+      "facility": "HOSTEL",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "HOT DOG STATION",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "HOTEL",
+      "inspections": 38,
+      "failures": 9
+    },
+    {
+      "facility": "ICE CREAM",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "ICE CREAM SHOP",
+      "inspections": 21,
+      "failures": 5
+    },
+    {
+      "facility": "JUICE BAR",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "JUICE BAR/GROCERY",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "KIOSK",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "LIQUOR",
+      "inspections": 494,
+      "failures": 159
+    },
+    {
+      "facility": "LIQUOR STORE",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "LIQUOR/COFFEE KIOSK",
+      "inspections": 5,
+      "failures": 0
+    },
+    {
+      "facility": "LIQUOR/GROCERY",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "LIQUOR/GROCERY STORE/BAR",
+      "inspections": 6,
+      "failures": 3
+    },
+    {
+      "facility": "LIVE POULTRY",
+      "inspections": 59,
+      "failures": 20
+    },
+    {
+      "facility": "LIVE POULTRY SLAUGHTER",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "LIVE POULTRY SLAUGHTER FACILITY",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "LONG TERM CARE",
+      "inspections": 1260,
+      "failures": 339
+    },
+    {
+      "facility": "LOUNGE/BANQUET HALL",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "MFD TRUCK",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "MFP",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "MILK TEA",
+      "inspections": 3,
+      "failures": 2
+    },
+    {
+      "facility": "MOBILE DESSERTS VENDOR",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "MOBILE FOOD",
+      "inspections": 12,
+      "failures": 4
+    },
+    {
+      "facility": "MOBILE FOOD DISPENSER",
+      "inspections": 132,
+      "failures": 22
+    },
+    {
+      "facility": "MOBILE FOOD PREPARER",
+      "inspections": 745,
+      "failures": 180
+    },
+    {
+      "facility": "MOBILE FROZEN DESSERTS VENDOR",
+      "inspections": 45,
+      "failures": 1
+    },
+    {
+      "facility": "MOBILE PREPARED FOOD VENDOR",
+      "inspections": 78,
+      "failures": 9
+    },
+    {
+      "facility": "MOBILE PUSH CART",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "MOVIE THEATER",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "MUSIC VENUE",
+      "inspections": 11,
+      "failures": 5
+    },
+    {
+      "facility": "NAIL SALON",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "NAVY PIER KIOSK",
+      "inspections": 11,
+      "failures": 5
+    },
+    {
+      "facility": "NEWSSTAND",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "NIGHT CLUB",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "NOT-FOR-PROFIT CLUB",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "NURSING HOME",
+      "inspections": 11,
+      "failures": 2
+    },
+    {
+      "facility": "NUTRITION SHAKES",
+      "inspections": 4,
+      "failures": 1
+    },
+    {
+      "facility": "NUTRITION..SMOOTHIES/SHAKES",
+      "inspections": 3,
+      "failures": 2
+    },
+    {
+      "facility": "OTHER",
+      "inspections": 11,
+      "failures": 6
+    },
+    {
+      "facility": "OUTREACH CULINARY KITCHEN",
+      "inspections": 6,
+      "failures": 2
+    },
+    {
+      "facility": "PACKAGED HEALTH FOODS",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "PALETERIA",
+      "inspections": 9,
+      "failures": 2
+    },
+    {
+      "facility": "PASTRY SCHOOL",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "POP-UP ESTABLISHMENT HOST-TIER II",
+      "inspections": 45,
+      "failures": 7
+    },
+    {
+      "facility": "POP-UP ESTABLISHMENT HOST-TIER III",
+      "inspections": 8,
+      "failures": 4
+    },
+    {
+      "facility": "POP-UP FOOD ESTABLISHMENT USER-TIER I",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "POP-UP FOOD ESTABLISHMENT USER-TIER II",
+      "inspections": 13,
+      "failures": 3
+    },
+    {
+      "facility": "POPCORN CORN",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "POULTRY SLAUGHTER",
+      "inspections": 6,
+      "failures": 2
+    },
+    {
+      "facility": "PRIVATE CLUB",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "PRIVATE EVENT SPACE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "PRIVATE SCHOOL",
+      "inspections": 67,
+      "failures": 11
+    },
+    {
+      "facility": "PUBLIC SHCOOL",
+      "inspections": 11,
+      "failures": 3
+    },
+    {
+      "facility": "REGULATED BUSINESS",
+      "inspections": 7,
+      "failures": 0
+    },
+    {
+      "facility": "REHAB CENTER",
+      "inspections": 12,
+      "failures": 5
+    },
+    {
+      "facility": "REPACKAGING PLANT",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "RESTAURANT",
+      "inspections": 83586,
+      "failures": 18747
+    },
+    {
+      "facility": "RESTAURANT(PROTEIN SHAKE BAR)",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "RESTAURANT/BAR",
+      "inspections": 23,
+      "failures": 6
+    },
+    {
+      "facility": "RESTAURANT/GROCERY STORE",
+      "inspections": 10,
+      "failures": 3
+    },
+    {
+      "facility": "RETAIL",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "RETAIL FOOD",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "RETAIL SALES",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "RETAIL STORE OFFERS COOKING CLASSES",
+      "inspections": 4,
+      "failures": 0
+    },
+    {
+      "facility": "RIVERWALK",
+      "inspections": 9,
+      "failures": 1
+    },
+    {
+      "facility": "ROOF TOP",
+      "inspections": 11,
+      "failures": 1
+    },
+    {
+      "facility": "ROOF TOPS",
+      "inspections": 14,
+      "failures": 1
+    },
+    {
+      "facility": "ROOFTOP",
+      "inspections": 25,
+      "failures": 0
+    },
+    {
+      "facility": "ROOFTOPS",
+      "inspections": 41,
+      "failures": 1
+    },
+    {
+      "facility": "SCHOOL",
+      "inspections": 8799,
+      "failures": 2212
+    },
+    {
+      "facility": "SCHOOL CAFETERIA",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "SENIOR DAY CARE",
+      "inspections": 11,
+      "failures": 3
+    },
+    {
+      "facility": "SHAKES/TEAS",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "SHARED KITCHEN",
+      "inspections": 207,
+      "failures": 40
+    },
+    {
+      "facility": "SHARED KITCHEN SUPPLEMENTAL",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "SHARED KITCHEN USER (LONG TERM)",
+      "inspections": 301,
+      "failures": 12
+    },
+    {
+      "facility": "SHARED KITCHEN USER (SHORT TERM)",
+      "inspections": 10,
+      "failures": 1
+    },
+    {
+      "facility": "SHELTER",
+      "inspections": 71,
+      "failures": 19
+    },
+    {
+      "facility": "SLAUGHTER HOUSE/ GROCERY",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "SOUP KITCHEN AND PANTRY",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "SPA",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "SPECIAL EVENT",
+      "inspections": 162,
+      "failures": 24
+    },
+    {
+      "facility": "STADIUM",
+      "inspections": 26,
+      "failures": 5
+    },
+    {
+      "facility": "STORE",
+      "inspections": 26,
+      "failures": 4
+    },
+    {
+      "facility": "SUIT STORE",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "SUPPORTIVE LIVING",
+      "inspections": 30,
+      "failures": 9
+    },
+    {
+      "facility": "SUSHI COUNTER",
+      "inspections": 5,
+      "failures": 2
+    },
+    {
+      "facility": "TAVERN",
+      "inspections": 164,
+      "failures": 52
+    },
+    {
+      "facility": "TAVERN/PACKAGED GOODS",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "TEACHING SCHOOL",
+      "inspections": 3,
+      "failures": 0
+    },
+    {
+      "facility": "TEST KITCHEN/ STORAGE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "THC INFUSED BAKERY",
+      "inspections": 7,
+      "failures": 3
+    },
+    {
+      "facility": "THEATER",
+      "inspections": 7,
+      "failures": 3
+    },
+    {
+      "facility": "THEATRE",
+      "inspections": 5,
+      "failures": 3
+    },
+    {
+      "facility": "TOBACCO STORE",
+      "inspections": 2,
+      "failures": 1
+    },
+    {
+      "facility": "UNIVERSITY CAFETERIA",
+      "inspections": 11,
+      "failures": 4
+    },
+    {
+      "facility": "UNKNOWN",
+      "inspections": 146,
+      "failures": 38
+    },
+    {
+      "facility": "UNLICENSED FACILITY",
+      "inspections": 2,
+      "failures": 2
+    },
+    {
+      "facility": "UNUSED STORAGE",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "facility": "VENDING COMMISSARY",
+      "inspections": 9,
+      "failures": 3
+    },
+    {
+      "facility": "VFW HALL",
+      "inspections": 4,
+      "failures": 2
+    },
+    {
+      "facility": "WAREHOUSE",
+      "inspections": 3,
+      "failures": 1
+    },
+    {
+      "facility": "WHOLESALE",
+      "inspections": 69,
+      "failures": 23
+    },
+    {
+      "facility": "WHOLESALE & RETAIL",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "facility": "WRIGLEY ROOFTOP",
+      "inspections": 5,
+      "failures": 1
+    },
+    {
+      "facility": "YOUTH HOUSING",
+      "inspections": 5,
+      "failures": 0
+    }
+  ],
+  "inspection_types": [
+    {
+      "inspection_type": "NO ENTRY",
+      "inspections": 1,
+      "failures": 1
+    },
+    {
+      "inspection_type": "Short Form Complaint",
+      "inspections": 3101,
+      "failures": 450
+    },
+    {
+      "inspection_type": "Suspected Food Poisoning",
+      "inspections": 268,
+      "failures": 75
+    },
+    {
+      "inspection_type": "License",
+      "inspections": 16853,
+      "failures": 4628
+    },
+    {
+      "inspection_type": "Canvass",
+      "inspections": 59844,
+      "failures": 14404
+    },
+    {
+      "inspection_type": "Canvass Re-Inspection",
+      "inspections": 17261,
+      "failures": 1951
+    },
+    {
+      "inspection_type": "Complaint",
+      "inspections": 13203,
+      "failures": 4869
+    },
+    {
+      "inspection_type": "Suspected Food Poisoning Re-inspection",
+      "inspections": 61,
+      "failures": 5
+    },
+    {
+      "inspection_type": "Recent Inspection",
+      "inspections": 274,
+      "failures": 36
+    },
+    {
+      "inspection_type": "Non-Inspection",
+      "inspections": 20,
+      "failures": 5
+    },
+    {
+      "inspection_type": "Special Events (Festivals)",
+      "inspections": 2,
+      "failures": 0
+    },
+    {
+      "inspection_type": "COVID COMPLAINT",
+      "inspections": 1,
+      "failures": 0
+    },
+    {
+      "inspection_type": "Complaint Re-Inspection",
+      "inspections": 6131,
+      "failures": 881
+    },
+    {
+      "inspection_type": "License Re-Inspection",
+      "inspections": 4916,
+      "failures": 413
+    },
+    {
+      "inspection_type": "Consultation",
+      "inspections": 9,
+      "failures": 0
+    },
+    {
+      "inspection_type": "ASSESSMENT",
+      "inspections": 1,
+      "failures": 1
+    }
+  ],
+  "annual": [
+    {
+      "year": 2018,
+      "inspections": 6553,
+      "failures": 1378,
+      "rate": 0.210285365481,
+      "margin_95": 0.009866783645
+    },
+    {
+      "year": 2019,
+      "inspections": 16120,
+      "failures": 3612,
+      "rate": 0.224069478908,
+      "margin_95": 0.006436893479
+    },
+    {
+      "year": 2020,
+      "inspections": 12600,
+      "failures": 2935,
+      "rate": 0.232936507937,
+      "margin_95": 0.007380830564
+    },
+    {
+      "year": 2021,
+      "inspections": 13139,
+      "failures": 3035,
+      "rate": 0.230991704087,
+      "margin_95": 0.007206736096
+    },
+    {
+      "year": 2022,
+      "inspections": 14284,
+      "failures": 3553,
+      "rate": 0.248739848782,
+      "margin_95": 0.007089229079
+    },
+    {
+      "year": 2023,
+      "inspections": 15413,
+      "failures": 3835,
+      "rate": 0.248815934601,
+      "margin_95": 0.006825347389
+    },
+    {
+      "year": 2024,
+      "inspections": 15995,
+      "failures": 3481,
+      "rate": 0.217630509534,
+      "margin_95": 0.006394841603
+    },
+    {
+      "year": 2025,
+      "inspections": 16058,
+      "failures": 3391,
+      "rate": 0.211172001495,
+      "margin_95": 0.006312765707
+    },
+    {
+      "year": 2026,
+      "inspections": 11784,
+      "failures": 2499,
+      "rate": 0.212067209776,
+      "margin_95": 0.007380589528
+    }
+  ],
+  "classifier_results": [
+    {
+      "model": "GBT",
+      "setting": "20 iterations, depth=5",
+      "validation_ap": 0.330052870218,
+      "threshold": 0.233407571031,
+      "test_n": 27842,
+      "test_base_rate": 0.211550894332,
+      "test_auc": 0.647601275912,
+      "test_ap": 0.316989059954,
+      "test_precision": 0.278073067348,
+      "test_recall": 0.701697792869,
+      "test_f1": 0.398303859683,
+      "tn": 11222,
+      "fp": 10730,
+      "fn": 1757,
+      "tp": 4133
+    },
+    {
+      "model": "Neural Network",
+      "setting": "8 hidden units",
+      "validation_ap": 0.322214248458,
+      "threshold": 0.241432858531,
+      "test_n": 27842,
+      "test_base_rate": 0.211550894332,
+      "test_auc": 0.643313142396,
+      "test_ap": 0.311707082749,
+      "test_precision": 0.269828239454,
+      "test_recall": 0.725466893039,
+      "test_f1": 0.393353585566,
+      "tn": 10389,
+      "fp": 11563,
+      "fn": 1617,
+      "tp": 4273
+    },
+    {
+      "model": "Random Forest",
+      "setting": "50 trees, depth=8",
+      "validation_ap": 0.318467444305,
+      "threshold": 0.238740661389,
+      "test_n": 27842,
+      "test_base_rate": 0.211550894332,
+      "test_auc": 0.626996859485,
+      "test_ap": 0.303721710894,
+      "test_precision": 0.250442791357,
+      "test_recall": 0.840237691002,
+      "test_f1": 0.385871895833,
+      "tn": 7140,
+      "fp": 14812,
+      "fn": 941,
+      "tp": 4949
+    },
+    {
+      "model": "Logistic Regression",
+      "setting": "L2=0",
+      "validation_ap": 0.317607681544,
+      "threshold": 0.252217655681,
+      "test_n": 27842,
+      "test_base_rate": 0.211550894332,
+      "test_auc": 0.63597547837,
+      "test_ap": 0.305044639765,
+      "test_precision": 0.271222880969,
+      "test_recall": 0.706791171477,
+      "test_f1": 0.392014689957,
+      "tn": 10766,
+      "fp": 11186,
+      "fn": 1727,
+      "tp": 4163
+    },
+    {
+      "model": "Decision Tree",
+      "setting": "depth=10",
+      "validation_ap": 0.304209312946,
+      "threshold": 0.187096774194,
+      "test_n": 27842,
+      "test_base_rate": 0.211550894332,
+      "test_auc": 0.627706804814,
+      "test_ap": 0.291457630009,
+      "test_precision": 0.243666666667,
+      "test_recall": 0.868760611205,
+      "test_f1": 0.380587579026,
+      "tn": 6069,
+      "fp": 15883,
+      "fn": 773,
+      "tp": 5117
+    },
+    {
+      "model": "Linear SVM",
+      "setting": "L2=0.1",
+      "validation_ap": 0.264470196902,
+      "threshold": -1.000438343417,
+      "test_n": 27842,
+      "test_base_rate": 0.211550894332,
+      "test_auc": 0.577582154087,
+      "test_ap": 0.250733941484,
+      "test_precision": 0.231275796503,
+      "test_recall": 0.846689303905,
+      "test_f1": 0.363311842057,
+      "tn": 5376,
+      "fp": 16576,
+      "fn": 903,
+      "tp": 4987
+    }
+  ],
+  "validation_winner": "GBT",
+  "cluster_count": 4,
+  "cluster_costs": [
+    {
+      "k": 2,
+      "wcss": 40.257012829521,
+      "silhouette": 0.211007866372
+    },
+    {
+      "k": 3,
+      "wcss": 27.674492644477,
+      "silhouette": 0.306987429005
+    },
+    {
+      "k": 4,
+      "wcss": 24.31074460178,
+      "silhouette": 0.244644275011
+    },
+    {
+      "k": 5,
+      "wcss": 22.256658365445,
+      "silhouette": 0.175847505978
+    },
+    {
+      "k": 6,
+      "wcss": 14.164391910291,
+      "silhouette": 0.178301568232
+    },
+    {
+      "k": 7,
+      "wcss": 13.139929806259,
+      "silhouette": 0.119323528397
+    },
+    {
+      "k": 8,
+      "wcss": 6.993597743402,
+      "silhouette": 0.246993836846
+    }
+  ],
+  "pca_variance": [
+    0.5108703005115961,
+    0.2816364715568907
+  ],
+  "recommendation": [
+    {
+      "method": "Item-based cosine",
+      "cohort": "With history",
+      "licences": 1960,
+      "precision_at_5": 0.274795918367,
+      "hit_rate_at_5": 0.754081632653
+    },
+    {
+      "method": "ALS implicit",
+      "cohort": "With history",
+      "licences": 1960,
+      "precision_at_5": 0.221428571429,
+      "hit_rate_at_5": 0.676530612245
+    },
+    {
+      "method": "Popularity",
+      "cohort": "With history",
+      "licences": 1960,
+      "precision_at_5": 0.264897959184,
+      "hit_rate_at_5": 0.757142857143
+    },
+    {
+      "method": "Popularity",
+      "cohort": "Cold start",
+      "licences": 2110,
+      "precision_at_5": 0.371848341232,
+      "hit_rate_at_5": 0.876303317536
+    },
+    {
+      "method": "User-based cosine",
+      "cohort": "With history",
+      "licences": 1960,
+      "precision_at_5": 0.270204081633,
+      "hit_rate_at_5": 0.767857142857
+    },
+    {
+      "method": "Content-based TF-IDF",
+      "cohort": "With history",
+      "licences": 1960,
+      "precision_at_5": 0.151428571429,
+      "hit_rate_at_5": 0.55306122449
+    }
+  ],
+  "training_item_codes": 63,
+  "replay_check": "Native DStream batch counts verified; cumulative and window state verified in reference replay",
+  "community_scored": 121383,
+  "minimum_map_visits": 300,
+  "classifier_examples_sample": [
+    {
+      "model": "RBF kernel SVM",
+      "train_n": 3498,
+      "validation_n": 3223,
+      "test_n": 4714,
+      "test_base_rate": 0.221255833687,
+      "threshold": -1.000307144362,
+      "test_auc": 0.527879367529,
+      "test_ap": 0.237812399855,
+      "test_f1": 0.363843092666
+    },
+    {
+      "model": "K-nearest neighbours",
+      "train_n": 3498,
+      "validation_n": 3223,
+      "test_n": 4714,
+      "test_base_rate": 0.221255833687,
+      "threshold": 0.161227467928,
+      "test_auc": 0.579989359738,
+      "test_ap": 0.273383832817,
+      "test_f1": 0.373251970506
+    },
+    {
+      "model": "Gaussian Naive Bayes",
+      "train_n": 3498,
+      "validation_n": 3223,
+      "test_n": 4714,
+      "test_base_rate": 0.221255833687,
+      "threshold": 1.0,
+      "test_auc": 0.503105890981,
+      "test_ap": 0.222331387454,
+      "test_f1": 0.36315696959
+    }
+  ],
+  "monthly_volume_regression": [
+    {
+      "method": "Same month last year",
+      "test_months": 12,
+      "mae_visits": 210.0,
+      "rmse_visits": 253.652649634627
+    },
+    {
+      "method": "Linear regression",
+      "test_months": 12,
+      "mae_visits": 106.471787638568,
+      "rmse_visits": 132.534348477407
+    },
+    {
+      "method": "RBF support vector regression",
+      "test_months": 12,
+      "mae_visits": 138.063885727034,
+      "rmse_visits": 158.22758157674
+    }
+  ]
+}

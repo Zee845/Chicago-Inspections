@@ -1,0 +1,10 @@
+# Large source tables (>100 MB each, above GitHub's per-file limit)
+data/original/*.csv
+data/cleaned/*.csv
+
+# Python / notebook / OS noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

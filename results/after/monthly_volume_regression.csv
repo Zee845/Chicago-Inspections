@@ -1,0 +1,4 @@
+method,test_months,mae_visits,rmse_visits
+Same month last year,12,210.0,253.65264963462664
+Linear regression,12,106.47178763856827,132.53434847740655
+RBF support vector regression,12,138.06388572703415,158.2275815767398

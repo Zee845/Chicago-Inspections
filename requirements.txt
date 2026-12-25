@@ -1,0 +1,9 @@
+jupyter
+ipykernel
+pyspark==4.2.0
+pandas==2.3.3
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+ipython==9.17.1

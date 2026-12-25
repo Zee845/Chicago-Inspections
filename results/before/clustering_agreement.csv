@@ -1,0 +1,4 @@
+method_1,method_2,adjusted_rand
+K-means,Spectral,0.6075563680682511
+K-means,Power iteration,0.5734730901028019
+Spectral,Power iteration,0.5118284324563342

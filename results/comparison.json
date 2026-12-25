@@ -1,0 +1,162 @@
+{
+  "overall_outcome_change_pp": {
+    "Pass": -14.727658899166096,
+    "Pass w/ Conditions": 14.17229305155138,
+    "Fail": 0.5553658476147166
+  },
+  "matched_outcome_change_pp": {
+    "Pass": -37.268693329706196,
+    "Pass w/ Conditions": 37.01559138328853,
+    "Fail": 0.25310194641766093
+  },
+  "matched_facility_standardized_change_pp": 0.25339507041271775,
+  "classification": [
+    {
+      "model": "GBT",
+      "test_n_pre": 26795,
+      "test_base_rate_pre": 0.226198917709,
+      "test_auc_pre": 0.664839405531,
+      "test_ap_pre": 0.331881510262,
+      "test_f1_pre": 0.427912499429,
+      "test_n_post": 27842,
+      "test_base_rate_post": 0.211550894332,
+      "test_auc_post": 0.647601275912,
+      "test_ap_post": 0.316989059954,
+      "test_f1_post": 0.398303859683
+    },
+    {
+      "model": "Logistic Regression",
+      "test_n_pre": 26795,
+      "test_base_rate_pre": 0.226198917709,
+      "test_auc_pre": 0.657110695613,
+      "test_ap_pre": 0.324013150596,
+      "test_f1_pre": 0.430149141023,
+      "test_n_post": 27842,
+      "test_base_rate_post": 0.211550894332,
+      "test_auc_post": 0.63597547837,
+      "test_ap_post": 0.305044639765,
+      "test_f1_post": 0.392014689957
+    },
+    {
+      "model": "Neural Network",
+      "test_n_pre": 26795,
+      "test_base_rate_pre": 0.226198917709,
+      "test_auc_pre": 0.661737982739,
+      "test_ap_pre": 0.326232397588,
+      "test_f1_pre": 0.429323843416,
+      "test_n_post": 27842,
+      "test_base_rate_post": 0.211550894332,
+      "test_auc_post": 0.643313142396,
+      "test_ap_post": 0.311707082749,
+      "test_f1_post": 0.393353585566
+    },
+    {
+      "model": "Decision Tree",
+      "test_n_pre": 26795,
+      "test_base_rate_pre": 0.226198917709,
+      "test_auc_pre": 0.651280384895,
+      "test_ap_pre": 0.311163298647,
+      "test_f1_pre": 0.419527436048,
+      "test_n_post": 27842,
+      "test_base_rate_post": 0.211550894332,
+      "test_auc_post": 0.627706804814,
+      "test_ap_post": 0.291457630009,
+      "test_f1_post": 0.380587579026
+    },
+    {
+      "model": "Random Forest",
+      "test_n_pre": 26795,
+      "test_base_rate_pre": 0.226198917709,
+      "test_auc_pre": 0.632248568765,
+      "test_ap_pre": 0.310101101028,
+      "test_f1_pre": 0.417129383129,
+      "test_n_post": 27842,
+      "test_base_rate_post": 0.211550894332,
+      "test_auc_post": 0.626996859485,
+      "test_ap_post": 0.303721710894,
+      "test_f1_post": 0.385871895833
+    },
+    {
+      "model": "Linear SVM",
+      "test_n_pre": 26795,
+      "test_base_rate_pre": 0.226198917709,
+      "test_auc_pre": 0.572256127843,
+      "test_ap_pre": 0.270445115956,
+      "test_f1_pre": 0.404527227073,
+      "test_n_post": 27842,
+      "test_base_rate_post": 0.211550894332,
+      "test_auc_post": 0.577582154087,
+      "test_ap_post": 0.250733941484,
+      "test_f1_post": 0.363311842057
+    }
+  ],
+  "recommenders": [
+    {
+      "method": "Item-based cosine",
+      "cohort": "With history",
+      "licences_pre": 1935,
+      "precision_at_5_pre": 0.347493540052,
+      "hit_rate_at_5_pre": 0.835142118863,
+      "licences_post": 1960,
+      "precision_at_5_post": 0.274795918367,
+      "hit_rate_at_5_post": 0.754081632653
+    },
+    {
+      "method": "ALS implicit",
+      "cohort": "With history",
+      "licences_pre": 1935,
+      "precision_at_5_pre": 0.269974160207,
+      "hit_rate_at_5_pre": 0.767958656331,
+      "licences_post": 1960,
+      "precision_at_5_post": 0.221428571429,
+      "hit_rate_at_5_post": 0.676530612245
+    },
+    {
+      "method": "Popularity",
+      "cohort": "With history",
+      "licences_pre": 1935,
+      "precision_at_5_pre": 0.339431524548,
+      "hit_rate_at_5_pre": 0.834108527132,
+      "licences_post": 1960,
+      "precision_at_5_post": 0.264897959184,
+      "hit_rate_at_5_post": 0.757142857143
+    },
+    {
+      "method": "Popularity",
+      "cohort": "Cold start",
+      "licences_pre": 2555,
+      "precision_at_5_pre": 0.49385518591,
+      "hit_rate_at_5_pre": 0.888454011742,
+      "licences_post": 2110,
+      "precision_at_5_post": 0.371848341232,
+      "hit_rate_at_5_post": 0.876303317536
+    },
+    {
+      "method": "User-based cosine",
+      "cohort": "With history",
+      "licences_pre": 1935,
+      "precision_at_5_pre": 0.32,
+      "hit_rate_at_5_pre": 0.817571059432,
+      "licences_post": 1960,
+      "precision_at_5_post": 0.270204081633,
+      "hit_rate_at_5_post": 0.767857142857
+    },
+    {
+      "method": "Content-based TF-IDF",
+      "cohort": "With history",
+      "licences_pre": 1935,
+      "precision_at_5_pre": 0.161136950904,
+      "hit_rate_at_5_pre": 0.578294573643,
+      "licences_post": 1960,
+      "precision_at_5_post": 0.151428571429,
+      "hit_rate_at_5_post": 0.55306122449
+    }
+  ],
+  "aligned_12_months": {
+    "pre_scored": 16816,
+    "pre_failures": 3848,
+    "post_scored": 14758,
+    "post_failures": 3121,
+    "failure_rate_change_pp": -1.7351165888642521
+  }
+}

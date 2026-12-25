@@ -1,0 +1,4 @@
+outcome,visits_with_parsed_codes,mean_distinct_items
+Pass,44645,2.7265315264867285
+Pass w/ Conditions,29798,5.079468420699376
+Fail,27004,6.401236853799437

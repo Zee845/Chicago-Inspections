@@ -1,0 +1,5 @@
+group,inspections,failures,conditional_passes,failure_rate,conditional_rate
+Previous scored day had no failures,88444,19246,13082,0.2176066211387997,0.14791280358192754
+Previous scored day had a failure,32259,3529,1703,0.1093958275210019,0.05279146904739763
+No earlier scored day in this era,30053,10627,1697,0.3536086247629188,0.05646690846171763
+Missing or placeholder licence,431,124,35,0.2877030162412993,0.08120649651972157
