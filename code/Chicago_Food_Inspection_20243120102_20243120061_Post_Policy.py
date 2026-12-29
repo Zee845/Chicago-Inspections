@@ -4732,3 +4732,119 @@ if len(extension_rows) == 2:
 
 spark.stop()
 
+
+# ### Prediction examples and forecast against actual
+# 
+# This cell runs on its own. It reads only files that earlier cells saved in results/ERA: the trained Spark GBT exported as spark_gbt_portable.json (checked earlier against Spark's own probabilities), the held-out test visits grouped by their inputs (heldout_feature_counts.csv) and the monthly counts. It scores every held-out visit with the saved model, checks the counts against model_test.csv, then saves example predictions and the twelve monthly forecasts beside their real values.
+
+# In[ ]:
+
+
+import json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVR
+
+ERA = 'after'
+here = Path.cwd().resolve()
+era_dir = next(d / 'results' / ERA for d in (here, *here.parents) if (d / 'results' / ERA / 'spark_gbt_portable.json').is_file())
+bundle = json.loads((era_dir / 'spark_gbt_portable.json').read_text(encoding='utf-8'))
+held = pd.read_csv(era_dir / 'heldout_feature_counts.csv')
+
+def design_matrix(profile):
+    groups = bundle['encoding']
+    matrix = np.zeros((len(profile), sum(g['size'] for g in groups) + 3))
+    start = 0
+    for group in groups:
+        ids = profile[group['name']].map(group['codes']).fillna(group['unknown']).to_numpy(dtype=int)
+        present = ids >= 0
+        matrix[np.flatnonzero(present), start + ids[present]] = 1.0
+        start += group['size']
+    matrix[:, start:] = profile[bundle['features'][-3:]].to_numpy(dtype=float)
+    return matrix
+
+def gbt_probability(profile):
+    matrix = design_matrix(profile)
+    margin = np.zeros(len(profile))
+    def walk(node, rows, weight):
+        if len(rows) == 0:
+            return
+        if 'value' in node:
+            margin[rows] += weight * node['value']
+            return
+        values = matrix[rows, node['column']]
+        left = values <= node['threshold'] if 'threshold' in node else np.isin(values, node['left_categories'])
+        walk(node['left'], rows[left], weight)
+        walk(node['right'], rows[~left], weight)
+    for tree, weight in zip(bundle['trees'], bundle['tree_weights']):
+        walk(tree, np.arange(len(profile)), weight)
+    return 1.0 / (1.0 + np.exp(-2.0 * margin))
+
+held['predicted_failure_probability'] = gbt_probability(held)
+held['flagged'] = held['predicted_failure_probability'] >= bundle['threshold']
+counts = {
+    'tp': int(held.loc[held.flagged, 'failures'].sum()),
+    'fp': int((held.loc[held.flagged, 'inspections'] - held.loc[held.flagged, 'failures']).sum()),
+    'fn': int(held.loc[~held.flagged, 'failures'].sum()),
+    'tn': int((held.loc[~held.flagged, 'inspections'] - held.loc[~held.flagged, 'failures']).sum()),
+}
+saved = pd.read_csv(era_dir / 'model_test.csv').set_index('model').loc['GBT']
+assert all(counts[k] == int(saved[k]) for k in counts), (counts, saved[list(counts)].to_dict())
+print(f'{ERA}: the saved GBT scored {int(held.inspections.sum()):,} held-out visits and reproduced the saved counts:', counts)
+
+# Example predictions: the ten largest facility and inspection-type groups in the held-out visits.
+# The predicted value is the average of the model's probabilities over the visits in the group.
+held['weighted_probability'] = held.predicted_failure_probability * held.inspections
+groups = (held.groupby(['facility', 'inspection_type'], as_index=False)[['inspections', 'failures', 'weighted_probability']].sum()
+          .nlargest(10, 'inspections'))
+groups['average_predicted_probability'] = groups.weighted_probability / groups.inspections
+groups['observed_failure_share'] = groups.failures / groups.inspections
+examples = groups.drop(columns='weighted_probability').sort_values('average_predicted_probability', ascending=False)
+examples.to_csv(era_dir / 'gbt_prediction_examples.csv', index=False)
+
+# Group every held-out visit by its predicted probability and compare with the observed failure share.
+held['probability_band'] = pd.cut(held.predicted_failure_probability, [0, .1, .15, .2, .25, .3, .35, .4, 1.0], right=False).astype(str)
+bands = held.groupby('probability_band', as_index=False, sort=False)[['inspections', 'failures', 'weighted_probability']].sum()
+bands = bands.sort_values('probability_band')
+bands['average_predicted_probability'] = bands.weighted_probability / bands.inspections
+bands['observed_failure_share'] = bands.failures / bands.inspections
+bands = bands.drop(columns='weighted_probability')
+bands.to_csv(era_dir / 'gbt_prediction_bands.csv', index=False)
+
+# Monthly forecasts beside the real counts, with the same inputs, split and settings as the forecast cell.
+monthly = pd.read_csv(era_dir / 'monthly_counts.csv').iloc[1:-1].copy()
+months = pd.PeriodIndex(monthly.year_month, freq='M')
+monthly['lag1'] = monthly.inspections.shift(1)
+monthly['lag12'] = monthly.inspections.shift(12)
+monthly['month_sin'] = np.sin(2 * np.pi * months.month / 12)
+monthly['month_cos'] = np.cos(2 * np.pi * months.month / 12)
+monthly = monthly.dropna()
+train, test = monthly.iloc[:-12], monthly.iloc[-12:].copy()
+inputs = ['lag1', 'lag12', 'month_sin', 'month_cos']
+linear = LinearRegression().fit(train[inputs], train.inspections)
+svr = make_pipeline(StandardScaler(), SVR(C=400, epsilon=40)).fit(train[inputs], train.inspections)
+forecast = pd.DataFrame({
+    'month': test.year_month.to_numpy(),
+    'real_scored_visits': test.inspections.astype(int).to_numpy(),
+    'same_month_last_year': test.lag12.astype(int).to_numpy(),
+    'linear_regression': np.clip(linear.predict(test[inputs]), 0, None).round(1),
+    'svr': np.clip(svr.predict(test[inputs]), 0, None).round(1),
+})
+forecast.to_csv(era_dir / 'monthly_volume_predictions.csv', index=False)
+print('Forecast MAE (visits):',
+      {name: round(mean_absolute_error(forecast.real_scored_visits, forecast[name]), 1)
+       for name in ['same_month_last_year', 'linear_regression', 'svr']})
+
+pd.set_option('display.width', 200)
+print('\nLargest held-out groups: average predicted failure probability against the observed failure share')
+print(examples.round(3).to_string(index=False))
+print('\nAll held-out visits grouped by predicted probability')
+print(bands.round(3).to_string(index=False))
+print('\nTwelve test months: real scored visits against the forecasts')
+print(forecast.to_string(index=False))
+

@@ -35,14 +35,14 @@ The public snapshot was retrieved on 13 November 2026. Study dates run from 4 Ja
 
 Open **Chicago Annual Inspection Journal** (`webapp/Chicago_Annual_Inspection_Journal.html`) in a browser to search the annual register and view the results offline. The first menu entries after the annual register show the facility risk profiles and the improved classifiers. Keep the webapp and results folders together for the two animation links.
 
-The separate Python script `webapp/build_chicago_annual_inspection_journal.py` uses the standard library (Python 3.10 or later). It reads saved tables, charts and the clustering outputs in code cells 26 and 28 of both executed notebooks. It adds failures and inspection counts across the two parts of 2018 before computing annual rates, then checks annual totals against monthly counts and period summaries.
+The separate Python script `webapp/chicago annual inspection journal.py` uses the standard library (Python 3.10 or later). It reads saved tables, charts and the clustering outputs in code cells 26 and 28 of both executed notebooks. It adds failures and inspection counts across the two parts of 2018 before computing annual rates, then checks annual totals against monthly counts and period summaries.
 
-From the folder containing this README, run `python webapp/build_chicago_annual_inspection_journal.py --check` to rebuild in memory and verify the HTML byte for byte. To replace the HTML after saving both executed notebooks and their results, run `python webapp/build_chicago_annual_inspection_journal.py`. Neither command starts Spark or edits the notebooks.
+From the folder containing this README, run `python "webapp/chicago annual inspection journal.py" --check` to rebuild in memory and verify the HTML byte for byte. To replace the HTML after saving both executed notebooks and their results, run `python "webapp/chicago annual inspection journal.py"`. Neither command starts Spark or edits the notebooks.
 
 - `results/before/facility_year.csv` and `results/after/facility_year.csv` contain scored inspections, failures and failure rates by facility type and year.
 - The period folders include held-out classifier results, checks against the raw archive, maps based on the supplied Chicago boundaries, recommendations, replay output, forecasts and model diagnostics.
 - `results/comparison.json` and `results/cross_policy_model_transfer.csv` contain paired-period results. The root of `results/` also includes the outcome mix, trend, map and model-transfer charts.
-- `report/` contains the Word and PDF report (Chicago_Food_Inspection_20243120102_20243120061_Report).
+- `report/` contains the Word and PDF report (Chicago_Food_Inspection_20243120102_20243120061_Report_v2(1)(1)).
 - `results/same_establishment_policy_comparison.csv` contains the matched cohort and identifies the five establishments shown in the report.
-- `presentation/` contains the PowerPoint slides (Chicago_Food_Inspection_20243120102_20243120061_Presentation.pptx, 26 slides, and Chicago_Food_Inspection_20243120102_20243120061_Presentation_v2.pptx, 18 slides with animations).
+- `presentation/` contains the PowerPoint slides (Chicago_Food_Inspection_20243120102_20243120061_Presentation_v2.pptx, 18 slides with animations).
 - The period folders also include classifier split scores, L1/L2 validation results, gradient-descent loss, the KNN comparison, tree confusion matrices, clustering assignments and scaling sensitivity. Each plotted comparison has supporting counts or scores.
